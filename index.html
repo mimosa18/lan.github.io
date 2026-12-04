@@ -1,10 +1,9 @@
-index.html
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>法文・日文小教室</title>
+<title>法文・日文・德文小教室</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+JP:wght@700&display=swap">
 <style>
 :root{
@@ -23,7 +22,7 @@ body{margin:0;background-color:var(--paper);color:var(--text);font:400 16px/1.7 
 body::before{content:"";position:fixed;inset:0 auto 0 clamp(14px,6vw,64px);width:2px;background:var(--margin);opacity:.55;pointer-events:none}
 main{max-width:1080px;margin:0 auto;padding:28px clamp(28px,9vw,96px) 64px}
 h1{font:700 clamp(36px,7vw,64px)/1.15 var(--disp);color:var(--ink);margin:0 0 12px}
-main.fr{--disp:"Playfair Display",Georgia,serif}
+main.fr,main.de{--disp:"Playfair Display",Georgia,serif}
 h2{font:500 20px/1.3 "Noto Sans TC",sans-serif;margin:0 0 10px;color:var(--ink)}
 .lead{max-width:34em;color:var(--muted);margin:0 0 24px}
 .nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
@@ -77,6 +76,7 @@ th{background:var(--soft);font-weight:500}td.p{width:56px;text-align:center}
 .homegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;max-width:820px}
 .hc{background:var(--card);border:1px solid var(--grid);border-top:4px solid var(--ink);border-radius:6px;padding:20px 22px}
 .hc-jp{border-top-color:var(--margin)}
+.hc-de{border-top-color:#d4a017}
 .hc .flag{font-size:40px;line-height:1.2}
 .hc h2{font-size:22px;margin:4px 0 6px}
 .hc p{margin:0 0 10px;color:var(--muted);font-size:15px}
@@ -102,6 +102,11 @@ th{background:var(--soft);font-weight:500}td.p{width:56px;text-align:center}
 <div class="flag">🇯🇵</div><h2>日文 ・ 日本語</h2>
 <p>常用旅遊日文，再加兩堂幼幼日文。</p>
 <ul><li><a href="#jp-travel">旅遊日文</a></li><li><a href="#jp-kids">幼幼日文</a></li><li><a href="#jp-kids2">幼幼日文2</a></li></ul>
+</div>
+<div class="hc hc-de">
+<div class="flag">🇩🇪</div><h2>德文 ・ Deutsch</h2>
+<p>字母發音與規則、變音符號、常見字母組合，再加兩堂幼幼德文。</p>
+<ul><li><a href="#de-alphabet">字母與發音</a></li><li><a href="#de-kids">幼幼德文</a></li><li><a href="#de-kids2">幼幼德文2</a></li></ul>
 </div>
 </div>
 </section>
@@ -189,6 +194,54 @@ th{background:var(--soft);font-weight:500}td.p{width:56px;text-align:center}
 <div id="jp-kmount2"></div>
 <div id="jp-smount"></div>
 </section>
+<section id="de-v-alphabet" hidden>
+<p class="lead">德文 26 個字母，加上 ä、ö、ü、ß 的名稱、發音與基本規則。點圓形按鈕可聽字母名稱與範例單字（使用瀏覽器內建德語語音）。</p>
+<div class="tips">
+<h2>先記住這幾條</h2>
+<ul>
+<li>德文拼寫和發音對應得很規律，看到字大多可以直接唸出來。</li>
+<li>母音有長短之分：後面接一個子音通常是長音，接兩個以上子音通常是短音（Hut 長、Hund 短）。</li>
+<li>字尾的 b、d、g 會變成清音 p、t、k，例如 Hund 唸成 /hʊnt/。</li>
+<li>重音多半落在第一個音節；所有名詞的第一個字母都要大寫。</li>
+</ul>
+</div>
+<div class="bar" role="group" aria-label="篩選字母">
+<button type="button" data-f="all" aria-pressed="true">全部</button>
+<button type="button" data-f="v" aria-pressed="false">母音</button>
+<button type="button" data-f="c" aria-pressed="false">子音</button>
+</div>
+<div class="grid" id="de-grid"></div>
+<div class="sec">
+<h2>變音符號與 ß</h2>
+<div class="wrap"><table id="de-t-acc"><tr><th>字母</th><th>發音</th><th>說明與範例</th><th>聽</th></tr></table></div>
+</div>
+<div class="sec">
+<h2>常見字母組合</h2>
+<div class="wrap"><table id="de-t-combo"><tr><th>組合</th><th>發音</th><th>範例</th><th>聽</th></tr></table></div>
+</div>
+<p class="note">中文注音只是方便記憶的近似值，無法完全等同德語發音；ü、ö、ch 與小舌音 r 建議多聽母語者的錄音。若瀏覽器沒有德語語音，播放鍵可能無聲。</p>
+</section>
+
+<section id="de-v-kids" hidden>
+<p class="lead">給小朋友的第一堂德語課：用看的、用聽的、跟著說。點一下圖卡就會唸出來。</p>
+<div id="de-kmount"></div>
+<div class="sec">
+<h2>小遊戲：聽一聽，選一選</h2>
+<div class="game">
+<p style="margin:0">按 ▶ 聽單字，再選出對的圖片。</p>
+<p style="margin:6px 0"><button class="play" id="de-gplay" type="button" aria-label="播放題目">▶</button> <span id="de-gscore" style="margin-left:8px;color:var(--muted)">答對 0 題</span></p>
+<div class="ch" id="de-gch"></div>
+<p class="msg" id="de-gmsg" aria-live="polite"></p>
+<button class="go" id="de-gnext" type="button">下一題</button>
+</div>
+</div>
+</section>
+
+<section id="de-v-kids2" hidden>
+<p class="lead">第二堂：食物、飲料、蔬果，還有每天都用得到的小句子。句子裡的名字與年齡可以換成自己的。</p>
+<div id="de-kmount2"></div>
+<div id="de-smount"></div>
+</section>
 </main>
 <script>(function(){
 function say(t,r){
@@ -272,12 +325,12 @@ COM.forEach(function(r){tc.insertAdjacentHTML("beforeend",'<tr><td>'+r[0]+'</td>
 document.getElementById("fr-v-alphabet").addEventListener("click",function(e){
   var b=e.target.closest(".play");if(b)say(b.dataset.s);
 });
-var bs=document.querySelectorAll(".bar button");
+var bs=document.querySelectorAll("#fr-v-alphabet .bar button");
 bs.forEach(function(b){
   b.addEventListener("click",function(){
     bs.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
     var f=b.dataset.f;
-    document.querySelectorAll(".card").forEach(function(c){c.hidden=(f!=="all"&&c.dataset.t!==f)});
+    document.querySelectorAll("#fr-grid .card").forEach(function(c){c.hidden=(f!=="all"&&c.dataset.t!==f)});
   });
 });
 
@@ -599,16 +652,228 @@ window.MOD=window.MOD||{};window.MOD.jp={kids:function(){if(!cur)nextQ()}};
 })();
 
 (function(){
+function say(t,r){
+  try{
+    var s=window.speechSynthesis;if(!s)return;
+    s.cancel();
+    var u=new SpeechSynthesisUtterance(t);u.lang="de-DE";u.rate=r||.8;
+    var v=s.getVoices().filter(function(x){return x.lang&&x.lang.toLowerCase().replace("_","-").indexOf("de")===0})[0];
+    if(v)u.voice=v;
+    s.speak(u);
+  }catch(e){}
+}
+function pb(s,label){return '<button class="play" type="button" aria-label="播放 '+label+'" data-s="'+s+'">▶</button>'}
+var L=[
+["A","/aː/","阿","長音 /aː/（Vater）；後接兩個以上子音多為短音 /a/（Mann）。","Apfel","/ˈapfl̩/","蘋果","v","ah"],
+["B","/beː/","貝","同英文 b；在字尾或 s、t 前變清音 /p/，如 ab /ap/。","Brot","/bʁoːt/","麵包","c","beh"],
+["C","/tseː/","賊","很少單獨出現，多用在 ch、sch、ck。外來字中 C 可發 /k/（Computer）或 /ts/（Cent）。","Computer","/kɔmˈpjuːtɐ/","電腦","c","zeh"],
+["D","/deː/","得","同英文 d；字尾發 /t/，如 Hund /hʊnt/。","Hund","/hʊnt/","狗","c","deh"],
+["E","/eː/","欸","長音 /eː/（Weg）、短音 /ɛ/（Bett）；字尾輕唸 /ə/（Katze）。","Katze","/ˈkatsə/","貓","v","eh"],
+["F","/ɛf/","艾夫","同英文 f，上齒輕咬下唇。","Fisch","/fɪʃ/","魚","c","eff"],
+["G","/geː/","給","一般發 /g/；字尾常發 /k/（Tag /taːk/）；-ig 結尾發 /ɪç/。","Garten","/ˈɡaʁtn̩/","花園","c","geh"],
+["H","/haː/","哈","字首發輕輕的 /h/；母音之後不發音，只表示前面的母音是長音（Stuhl）。","Haus","/haʊs/","房子","c","hah"],
+["I","/iː/","衣","長音 /iː/（ie 也唸長音 /iː/），短音 /ɪ/（Insel）。","Insel","/ˈɪnzl̩/","島","v","ih"],
+["J","/jɔt/","優特","發 /j/，像英文 yes 的 y，不是「j」的音。","Jahr","/jaːɐ̯/","年","c","jott"],
+["K","/kaː/","咖","同英文 k，要送氣。","Kind","/kɪnt/","小孩","c","kah"],
+["L","/ɛl/","艾爾","舌尖頂上齒齦，清亮的 l。","Lampe","/ˈlampə/","燈","c","ell"],
+["M","/ɛm/","艾姆","同英文 m，雙唇閉合。","Mutter","/ˈmʊtɐ/","媽媽","c","emm"],
+["N","/ɛn/","艾恩","同英文 n，舌尖頂上齒齦。","Nase","/ˈnaːzə/","鼻子","c","enn"],
+["O","/oː/","歐","長音 /oː/（Boot）、短音 /ɔ/（Sonne）。","Obst","/oːpst/","水果","v","oh"],
+["P","/peː/","杯（較輕）","同英文 p，要送氣。pf 要連著唸 /pf/。","Papa","/ˈpapa/","爸爸","c","peh"],
+["Q","/kuː/","酷","幾乎只和 u 連用，qu 發 /kv/。","Qualle","/ˈkvalə/","水母","c","kuh"],
+["R","/ɛʁ/","艾爾（小舌）","字首、母音前發喉嚨後方的 /ʁ/（像輕輕漱口）；字尾常弱化成 /ɐ/。","Rose","/ˈʁoːzə/","玫瑰","c","err"],
+["S","/ɛs/","艾斯","母音前發有聲的 /z/（Sonne）；字尾或子音前發 /s/；sch 發 /ʃ/。","Sonne","/ˈzɔnə/","太陽","c","ess"],
+["T","/teː/","忒","同英文 t，要送氣。tsch 發 /tʃ/。","Tisch","/tɪʃ/","桌子","c","teh"],
+["U","/uː/","嗚","長音 /uː/（Mut）、短音 /ʊ/（Mund）。","Uhr","/uːɐ̯/","鐘、錶","v","uh"],
+["V","/faʊ̯/","福（Fau）","多數德語字發 /f/（Vater）；外來字發 /v/（Vase）。","Vater","/ˈfaːtɐ/","爸爸","c","fau"],
+["W","/veː/","威","發 /v/，像英文的 v，不是英文的 w。","Wasser","/ˈvasɐ/","水","c","weh"],
+["X","/ɪks/","衣克斯","發 /ks/。","Taxi","/ˈtaksi/","計程車","c","iks"],
+["Y","/ˈʏpsilɔn/","於普西龍","多見於外來字：可發 /y/（Typ）、/i/（Baby）或 /j/（Yoga）。","Typ","/tyːp/","類型","v","üpsilon"],
+["Z","/tsɛt/","賊特","發 /ts/，像「ㄘ」。tz 也發 /ts/。","Zug","/tsuːk/","火車","c","zett"],
+["Ä","/ɛː/","欸（開口）","嘴型比 e 更開，像「ㄟ」；短音時近 /ɛ/。","Bär","/bɛːɐ̯/","熊","v","äh"],
+["Ö","/øː/","厄（圓唇）","嘴唇圓成「ㄛ」，舌頭放在「ㄝ」的位置。","Öl","/øːl/","油","v","öh"],
+["Ü","/yː/","於","嘴唇圓，舌頭發「ㄧ」，近似國語「ㄩ」。","Tür","/tyːɐ̯/","門","v","üh"],
+["ß","/ɛsˈtsɛt/","艾斯賊特","稱為 Eszett，發 /s/，用在長母音或雙母音之後。","Straße","/ˈʃtʁaːsə/","街道","c","Eszett"]
+];
+var g=document.getElementById("de-grid");
+L.forEach(function(r){
+  var lo=r[0].toLowerCase(),d=document.createElement("article");
+  d.className="card "+r[7];d.dataset.t=r[7];
+  d.innerHTML='<div class="top"><div class="big">'+r[0]+(lo!==r[0]?'<i>'+lo+'</i>':'')+'</div>'
+   +'<div class="nm"><b>'+r[1]+'</b><br>近似：'+r[2]+'</div>'+pb(r[8],"字母 "+r[0])+'</div>'
+   +'<p class="rule">'+r[3]+'</p>'
+   +'<div class="ex"><span><em>'+r[4]+'</em> <small>'+r[5]+'・'+r[6]+'</small></span>'+pb(r[4],"單字 "+r[4])+'</div>';
+  g.appendChild(d);
+});
+var ACC=[
+["ä","/ɛː/、/ɛ/","嘴型比 e 更開，近似「ㄟ」","Bär","/bɛːɐ̯/","熊"],
+["ö","/øː/、/œ/","嘴唇圓成「ㄛ」，舌頭放在「ㄝ」的位置","schön","/ʃøːn/","美麗的"],
+["ü","/yː/、/ʏ/","嘴唇圓，舌頭發「ㄧ」，近似國語「ㄩ」","Tür","/tyːɐ̯/","門"],
+["ß","/s/","Eszett；用在長母音或雙母音之後","Straße","/ˈʃtʁaːsə/","街道"],
+["ss","/s/","在短母音之後用 ss，而不是 ß","essen","/ˈɛsn̩/","吃"]
+];
+var COM=[
+["ei","/aɪ̯/","Eis","/aɪ̯s/","冰、冰淇淋"],
+["ie","/iː/","Brief","/bʁiːf/","信"],
+["eu、äu","/ɔʏ̯/","Freund","/fʁɔʏ̯nt/","朋友"],
+["au","/aʊ̯/","Haus","/haʊ̯s/","房子"],
+["ch（a、o、u、au 之後）","/x/","Buch","/buːx/","書"],
+["ch（其他情況）","/ç/","ich","/ɪç/","我"],
+["sch","/ʃ/","Schule","/ˈʃuːlə/","學校"],
+["sp-、st-（字首）","/ʃp/、/ʃt/","Sport","/ʃpɔʁt/","運動"],
+["tsch","/tʃ/","Deutsch","/dɔʏ̯tʃ/","德語"],
+["pf","/pf/","Apfel","/ˈapfl̩/","蘋果"],
+["qu","/kv/","Quelle","/ˈkvɛlə/","泉水、來源"],
+["z、tz","/ts/","Katze","/ˈkatsə/","貓"],
+["-ig（字尾）","/ɪç/","wichtig","/ˈvɪçtɪç/","重要的"],
+["ck","/k/","Rücken","/ˈʁʏkn̩/","背"]
+];
+var ta=document.getElementById("de-t-acc"),tc=document.getElementById("de-t-combo");
+ACC.forEach(function(r){ta.insertAdjacentHTML("beforeend",'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'：<em>'+r[3]+'</em> '+r[4]+'（'+r[5]+'）</td><td class="p">'+pb(r[3],r[3])+'</td></tr>')});
+COM.forEach(function(r){tc.insertAdjacentHTML("beforeend",'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td><em>'+r[2]+'</em> '+r[3]+'（'+r[4]+'）</td><td class="p">'+pb(r[2],r[2])+'</td></tr>')});
+document.getElementById("de-v-alphabet").addEventListener("click",function(e){
+  var b=e.target.closest(".play");if(b)say(b.dataset.s);
+});
+var bs=document.querySelectorAll("#de-v-alphabet .bar button");
+bs.forEach(function(b){
+  b.addEventListener("click",function(){
+    bs.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+    var f=b.dataset.f;
+    document.querySelectorAll("#de-grid .card").forEach(function(c){c.hidden=(f!=="all"&&c.dataset.t!==f)});
+  });
+});
+
+var K=[
+["打招呼",[
+["👋","Hallo","/ˈhalo/","你好"],["🌅","Guten Morgen","/ˈɡuːtn̩ ˈmɔʁɡn̩/","早安"],["🌞","Guten Tag","/ˈɡuːtn̩ taːk/","日安、你好"],["🌙","Guten Abend","/ˈɡuːtn̩ ˈaːbn̩t/","晚上好"],
+["🛌","Gute Nacht","/ˈɡuːtə naxt/","晚安"],["🙋","Tschüss","/tʃʏs/","再見"],["🙏","Danke","/ˈdaŋkə/","謝謝"],["😊","Bitte","/ˈbɪtə/","請、不客氣"],
+["✅","Ja","/jaː/","是"],["❌","Nein","/naɪ̯n/","不是"]]],
+["數字 1 到 10",[
+["1","eins","/aɪ̯ns/","一"],["2","zwei","/tsvaɪ̯/","二"],["3","drei","/dʁaɪ̯/","三"],["4","vier","/fiːɐ̯/","四"],["5","fünf","/fʏnf/","五"],
+["6","sechs","/zɛks/","六"],["7","sieben","/ˈziːbn̩/","七"],["8","acht","/axt/","八"],["9","neun","/nɔʏ̯n/","九"],["10","zehn","/tseːn/","十"]]],
+["數字 11 到 20",[
+["11","elf","/ɛlf/","十一"],["12","zwölf","/tsvœlf/","十二"],["13","dreizehn","/ˈdʁaɪ̯tseːn/","十三"],["14","vierzehn","/ˈfɪʁtseːn/","十四"],["15","fünfzehn","/ˈfʏnftseːn/","十五"],
+["16","sechzehn","/ˈzɛçtseːn/","十六"],["17","siebzehn","/ˈziːptseːn/","十七"],["18","achtzehn","/ˈaxtseːn/","十八"],["19","neunzehn","/ˈnɔʏ̯ntseːn/","十九"],["20","zwanzig","/ˈtsvantsɪç/","二十"]]],
+["顏色",[
+["🔴","rot","/ʁoːt/","紅色"],["🔵","blau","/blaʊ̯/","藍色"],["🟡","gelb","/ɡɛlp/","黃色"],["🟢","grün","/ɡʁyːn/","綠色"],
+["🟠","orange","/oˈʁɑ̃ʒə/","橘色"],["🟣","lila","/ˈliːla/","紫色"],["⚫","schwarz","/ʃvaʁts/","黑色"],["⚪","weiß","/vaɪ̯s/","白色"]]],
+["動物",[
+["🐱","Katze","/ˈkatsə/","貓"],["🐶","Hund","/hʊnt/","狗"],["🐦","Vogel","/ˈfoːɡl̩/","鳥"],["🐟","Fisch","/fɪʃ/","魚"],
+["🐰","Hase","/ˈhaːzə/","兔子"],["🐮","Kuh","/kuː/","乳牛"],["🐴","Pferd","/pfeːɐ̯t/","馬"],["🦆","Ente","/ˈɛntə/","鴨子"],
+["🐻","Bär","/bɛːɐ̯/","熊"],["🐷","Schwein","/ʃvaɪ̯n/","豬"]]],
+["身體部位",[
+["🙂","Kopf","/kɔpf/","頭"],["💇","Haare","/ˈhaːʁə/","頭髮"],["👀","Augen","/ˈaʊ̯ɡn̩/","眼睛"],["👃","Nase","/ˈnaːzə/","鼻子"],["👄","Mund","/mʊnt/","嘴巴"],["👂","Ohr","/oːɐ̯/","耳朵"],
+["🦷","Zahn","/tsaːn/","牙齒"],["💪","Arm","/aʁm/","手臂"],["✋","Hand","/hant/","手"],["🦵","Bein","/baɪ̯n/","腿"],["🦶","Fuß","/fuːs/","腳"],["❤️","Herz","/hɛʁts/","心"]]],
+["家人",[
+["👩","Mama","/ˈmama/","媽媽"],["👨","Papa","/ˈpapa/","爸爸"],["👶","Baby","/ˈbeːbi/","寶寶"],
+["👵","Oma","/ˈoːma/","奶奶、外婆"],["👴","Opa","/ˈoːpa/","爺爺、外公"]]],
+["星期",[
+["週一","Montag","/ˈmoːntaːk/","星期一"],["週二","Dienstag","/ˈdiːnstaːk/","星期二"],["週三","Mittwoch","/ˈmɪtvɔx/","星期三"],["週四","Donnerstag","/ˈdɔnɐstaːk/","星期四"],
+["週五","Freitag","/ˈfʁaɪ̯taːk/","星期五"],["週六","Samstag","/ˈzamstaːk/","星期六"],["週日","Sonntag","/ˈzɔntaːk/","星期日"]]],
+["月份",[
+["⛄","Januar","/ˈjanuaːɐ̯/","一月"],["💝","Februar","/ˈfeːbʁuaːɐ̯/","二月"],["🌱","März","/mɛʁts/","三月"],["🌧️","April","/aˈpʁɪl/","四月"],
+["🌸","Mai","/maɪ̯/","五月"],["☀️","Juni","/ˈjuːni/","六月"],["🏖️","Juli","/ˈjuːli/","七月"],["🌻","August","/aʊ̯ˈɡʊst/","八月"],
+["🎒","September","/zɛpˈtɛmbɐ/","九月"],["🎃","Oktober","/ɔkˈtoːbɐ/","十月"],["🍂","November","/noˈvɛmbɐ/","十一月"],["🎄","Dezember","/deˈtsɛmbɐ/","十二月"]]],
+["天氣",[
+["☀️","Die Sonne scheint","/diː ˈzɔnə ʃaɪ̯nt/","出太陽"],["☁️","Es ist bewölkt","/ɛs ɪst bəˈvœlkt/","多雲"],["🌧️","Es regnet","/ɛs ˈʁeːɡnət/","下雨"],["❄️","Es schneit","/ɛs ʃnaɪ̯t/","下雪"],
+["💨","Es ist windig","/ɛs ɪst ˈvɪndɪç/","有風"],["⛈️","Es gibt ein Gewitter","/ɛs ɡɪpt aɪ̯n ɡəˈvɪtɐ/","雷雨"],["🥵","Es ist heiß","/ɛs ɪst haɪ̯s/","很熱"],["🥶","Es ist kalt","/ɛs ɪst kalt/","很冷"],["🌈","Regenbogen","/ˈʁeːɡn̩boːɡn̩/","彩虹"]]]
+];
+var K2=[
+["常見食物",[
+["🍞","Brot","/bʁoːt/","麵包"],["🥖","Brötchen","/ˈbʁøːtçən/","小麵包"],["🧀","Käse","/ˈkɛːzə/","起司"],["🥚","Ei","/aɪ̯/","蛋"],
+["🍚","Reis","/ʁaɪ̯s/","米飯"],["🍝","Nudeln","/ˈnuːdl̩n/","麵"],["🍲","Suppe","/ˈzʊpə/","湯"],["🍗","Hähnchen","/ˈhɛːnçən/","雞肉"],
+["🌭","Wurst","/vʊʁst/","香腸"],["🥨","Brezel","/ˈbʁeːtsl̩/","蝴蝶脆餅"],["🍟","Pommes","/pɔms/","薯條"],["🍰","Kuchen","/ˈkuːxn̩/","蛋糕"],
+["🍪","Keks","/keːks/","餅乾"],["🍦","Eis","/aɪ̯s/","冰淇淋"],["🍫","Schokolade","/ʃokoˈlaːdə/","巧克力"]]],
+["飲料",[
+["💧","Wasser","/ˈvasɐ/","水"],["🥛","Milch","/mɪlç/","牛奶"],["🧃","Saft","/zaft/","果汁"],["🍵","Tee","/teː/","茶"],
+["☕","Kaffee","/ˈkafe/","咖啡"],["🍋","Limonade","/limoˈnaːdə/","檸檬汽水"],["🍎","Apfelschorle","/ˈapfl̩ʃɔʁlə/","蘋果氣泡水"]]],
+["蔬菜",[
+["🥕","Karotte","/kaˈʁɔtə/","紅蘿蔔"],["🍅","Tomate","/toˈmaːtə/","番茄"],["🥔","Kartoffel","/kaʁˈtɔfl̩/","馬鈴薯"],["🌽","Mais","/maɪ̯s/","玉米"],
+["🥦","Brokkoli","/ˈbʁɔkoli/","花椰菜"],["🥒","Gurke","/ˈɡʊʁkə/","小黃瓜"],["🧅","Zwiebel","/ˈtsviːbl̩/","洋蔥"],["🍄","Pilz","/pɪlts/","蘑菇"],["🍆","Aubergine","/obɛʁˈʒiːnə/","茄子"]]],
+["水果",[
+["🍎","Apfel","/ˈapfl̩/","蘋果"],["🍌","Banane","/baˈnaːnə/","香蕉"],["🍓","Erdbeere","/ˈeːɐ̯tbeːʁə/","草莓"],["🍊","Orange","/oˈʁɑ̃ʒə/","橘子"],
+["🍇","Traube","/ˈtʁaʊ̯bə/","葡萄"],["🍋","Zitrone","/tsiˈtʁoːnə/","檸檬"],["🍑","Pfirsich","/ˈpfɪʁzɪç/","桃子"],["🍐","Birne","/ˈbɪʁnə/","梨子"],
+["🍉","Wassermelone","/ˈvasɐmeloːnə/","西瓜"],["🍍","Ananas","/ˈanaˌnas/","鳳梨"],["🍒","Kirsche","/ˈkɪʁʃə/","櫻桃"],["🥭","Mango","/ˈmaŋɡo/","芒果"]]]
+];
+var S=[
+["打招呼與自我介紹",[
+["Wie geht’s?","/viː ɡeːts/","你好嗎？"],
+["Gut, danke.","/ɡuːt ˈdaŋkə/","我很好，謝謝。"],
+["Es geht so.","/ɛs ɡeːt zoː/","馬馬虎虎。"],
+["Ich heiße Nico.","/ɪç ˈhaɪ̯sə ˈniːko/","我叫尼可。"],
+["Wie heißt du?","/viː haɪ̯st duː/","你叫什麼名字？"],
+["Freut mich!","/fʁɔʏ̯t mɪç/","很高興認識你！"],
+["Ich bin fünfundvierzig Jahre alt.","/ɪç bɪn ˈfʏnfʊntˌfiːɐ̯tsɪç ˈjaːʁə alt/","我四十五歲。"]]],
+["日常小句",[
+["Ich habe Hunger.","/ɪç ˈhaːbə ˈhʊŋɐ/","我餓了。"],
+["Ich habe Durst.","/ɪç ˈhaːbə dʊʁst/","我渴了。"],
+["Ich mag Äpfel.","/ɪç maːk ˈɛpfl̩/","我喜歡蘋果。"],
+["Was ist das?","/vas ɪst das/","這是什麼？"],
+["Das ist eine Katze.","/das ɪst ˈaɪ̯nə ˈkatsə/","這是一隻貓。"],
+["Ich verstehe nicht.","/ɪç fɛɐ̯ˈʃteːə nɪçt/","我不懂。"],
+["Entschuldigung.","/ɛntˈʃʊldɪɡʊŋ/","對不起、不好意思。"],
+["Bitte schön.","/ˈbɪtə ʃøːn/","不客氣。"],
+["Ich hab dich lieb.","/ɪç haːp dɪç liːp/","我很喜歡你（親近的愛）。"]]]
+];
+function renderK(mount,data){
+  data.forEach(function(s,i){
+    var h='<div class="sec" style="margin-top:'+(i?32:0)+'px"><h2>'+s[0]+'</h2><div class="kgrid">';
+    s[1].forEach(function(w){h+='<button type="button" class="k" data-s="'+w[1]+'"><span class="e">'+w[0]+'</span><span class="f">'+w[1]+'</span><span class="i">'+w[2]+'</span><span class="z">'+w[3]+'</span></button>'});
+    mount.insertAdjacentHTML("beforeend",h+'</div></div>');
+  });
+  mount.addEventListener("click",function(e){
+    var b=e.target.closest(".k");if(!b)return;
+    say(b.dataset.s,.7);b.classList.add("on");setTimeout(function(){b.classList.remove("on")},700);
+  });
+}
+renderK(document.getElementById("de-kmount"),K);
+renderK(document.getElementById("de-kmount2"),K2);
+var sm=document.getElementById("de-smount");
+S.forEach(function(s){
+  var h='<div class="sec" style="margin-top:32px"><h2>'+s[0]+'</h2><div class="sl">';
+  s[1].forEach(function(r){h+='<div class="sr">'+pb(r[0],r[0])+'<div><div class="sf">'+r[0]+'</div><div class="si">'+r[1]+'</div></div><div class="sz">'+r[2]+'</div></div>'});
+  sm.insertAdjacentHTML("beforeend",h+'</div></div>');
+});
+sm.addEventListener("click",function(e){var b=e.target.closest(".play");if(b)say(b.dataset.s,.75)});
+
+var pool=[];
+K.concat(K2).forEach(function(s){if(["顏色","動物","水果"].indexOf(s[0])>=0)s[1].forEach(function(w){pool.push(w)})});
+var cur=null,score=0,locked=false;
+var gch=document.getElementById("de-gch"),gmsg=document.getElementById("de-gmsg");
+function nextQ(){
+  locked=false;gmsg.textContent="";
+  var a=pool.slice().sort(function(){return Math.random()-.5}).slice(0,4);
+  cur=a[Math.floor(Math.random()*4)];
+  gch.innerHTML="";
+  a.forEach(function(w){
+    var b=document.createElement("button");b.type="button";b.textContent=w[0];b.setAttribute("aria-label",w[3]);
+    b.onclick=function(){
+      if(locked)return;
+      if(w===cur){locked=true;b.className="ok";score++;document.getElementById("de-gscore").textContent="答對 "+score+" 題";gmsg.textContent="Super! 答對了：「"+cur[3]+"」";say("super",.9)}
+      else{b.className="no";gmsg.textContent="Versuch es noch einmal! 再試一次";say("versuch es noch einmal",.9)}
+    };
+    gch.appendChild(b);
+  });
+  setTimeout(function(){say(cur[1],.7)},150);
+}
+document.getElementById("de-gplay").onclick=function(){if(cur)say(cur[1],.7)};
+document.getElementById("de-gnext").onclick=nextQ;
+window.MOD=window.MOD||{};window.MOD.de={kids:function(){if(!cur)nextQ()}};
+})();
+(function(){
 var V={
- "home":["v-home","","語言小教室","法文・日文小教室"],
+ "home":["v-home","","語言小教室","法文・日文・德文小教室"],
  "fr-alphabet":["fr-v-alphabet","fr","Alphabet français","法文字母與發音"],
  "fr-kids":["fr-v-kids","fr","Le français pour les petits","幼幼法文"],
  "fr-kids2":["fr-v-kids2","fr","Encore plus de français","幼幼法文2"],
  "jp-travel":["jp-v-travel","jp","たびの にほんご","旅遊日文"],
  "jp-kids":["jp-v-kids","jp","こどもの にほんご","幼幼日文"],
- "jp-kids2":["jp-v-kids2","jp","もっと にほんご","幼幼日文2"]
+ "jp-kids2":["jp-v-kids2","jp","もっと にほんご","幼幼日文2"],
+ "de-alphabet":["de-v-alphabet","de","Das deutsche Alphabet","德文字母與發音"],
+ "de-kids":["de-v-kids","de","Deutsch für die Kleinen","幼幼德文"],
+ "de-kids2":["de-v-kids2","de","Noch mehr Deutsch","幼幼德文2"]
 };
-var TABS={fr:[["fr-alphabet","字母與發音"],["fr-kids","幼幼法文"],["fr-kids2","幼幼法文2"]],jp:[["jp-travel","旅遊日文"],["jp-kids","幼幼日文"],["jp-kids2","幼幼日文2"]]};
+var TABS={fr:[["fr-alphabet","字母與發音"],["fr-kids","幼幼法文"],["fr-kids2","幼幼法文2"]],jp:[["jp-travel","旅遊日文"],["jp-kids","幼幼日文"],["jp-kids2","幼幼日文2"]],de:[["de-alphabet","字母與發音"],["de-kids","幼幼德文"],["de-kids2","幼幼德文2"]]};
 function route(){
   var k=location.hash.slice(1);if(!V[k])k="home";
   var d=V[k],main=document.querySelector("main");
@@ -622,6 +887,7 @@ function route(){
   var m=window.MOD||{};
   if(k==="fr-kids"&&m.fr)m.fr.kids();
   if(k==="jp-kids"&&m.jp)m.jp.kids();
+  if(k==="de-kids"&&m.de)m.de.kids();
   window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",route);route();
