@@ -1,0 +1,631 @@
+index.html
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>法文・日文小教室</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+JP:wght@700&display=swap">
+<style>
+:root{
+  --jp:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;--disp:var(--jp);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --paper:#f4f7fc;--card:#ffffff;--grid:#d3dcf0;--ink:#1c2a78;--text:#1b1e30;--muted:#5a6385;--margin:#d6455d;--soft:#e8edfa;--ok:#1d7a4a;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#12162b;--card:#1a2040;--grid:#262e57;--ink:#a9b8ff;--text:#e8eaf6;--muted:#9aa3c7;--margin:#ff7a92;--soft:#232a50;--ok:#6fd89f;}}
+:root[data-theme="dark"]{--paper:#12162b;--card:#1a2040;--grid:#262e57;--ink:#a9b8ff;--text:#e8eaf6;--muted:#9aa3c7;--margin:#ff7a92;--soft:#232a50;--ok:#6fd89f;}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+body{margin:0;background-color:var(--paper);color:var(--text);font:400 16px/1.7 "Noto Sans TC",system-ui,sans-serif;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+body::before{content:"";position:fixed;inset:0 auto 0 clamp(14px,6vw,64px);width:2px;background:var(--margin);opacity:.55;pointer-events:none}
+main{max-width:1080px;margin:0 auto;padding:28px clamp(28px,9vw,96px) 64px}
+h1{font:700 clamp(36px,7vw,64px)/1.15 var(--disp);color:var(--ink);margin:0 0 12px}
+main.fr{--disp:"Playfair Display",Georgia,serif}
+h2{font:500 20px/1.3 "Noto Sans TC",sans-serif;margin:0 0 10px;color:var(--ink)}
+.lead{max-width:34em;color:var(--muted);margin:0 0 24px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.nav a,.bar button{font:500 15px "Noto Sans TC",sans-serif;padding:6px 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none}
+.nav a[aria-current="page"],.bar button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--margin);outline-offset:2px}
+.tips{background:var(--card);border:1px solid var(--grid);border-radius:6px;padding:16px 20px;margin-bottom:28px;max-width:46em}
+.tips ul{margin:0;padding-left:1.2em}.tips li{margin:2px 0}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--grid);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.card.v{border-top:4px solid var(--margin)}.card.c{border-top:4px solid var(--ink)}
+.top{display:flex;align-items:baseline;gap:12px}
+.big{font:700 56px/1 "Playfair Display",Georgia,serif;color:var(--ink)}
+.big i{font-style:italic;font-weight:500;font-size:.62em;color:var(--muted);margin-left:2px}
+.nm{font-size:15px;color:var(--muted)}.nm b{color:var(--text);font-weight:500}
+.rule{margin:0;font-size:15px}
+.ex{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:4px;padding:6px 10px;margin-top:auto;font-size:15px}
+.ex span{flex:1}.ex em,td em{font:italic 500 18px "Playfair Display",Georgia,serif;color:var(--ink)}
+.ex small{color:var(--muted)}
+.play{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;font-size:13px;line-height:1}
+.play:active{background:var(--ink);color:var(--paper)}
+.top .play{margin-left:auto}
+.sec{margin-top:44px}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:15px}
+th,td{border:1px solid var(--grid);padding:8px 12px;text-align:left}
+th{background:var(--soft);font-weight:500}td.p{width:56px;text-align:center}
+.wrap{overflow-x:auto}
+.note{color:var(--muted);font-size:14px;margin-top:28px}
+/* kids */
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.k{background:var(--card);border:2px solid var(--grid);border-radius:14px;padding:12px 6px;text-align:center;cursor:pointer;font:inherit;color:var(--text);display:flex;flex-direction:column;align-items:center;gap:2px}
+.k:hover{border-color:var(--ink)}
+.k .e{font-size:44px;line-height:1.2}
+.k .f{font:700 20px/1.3 var(--disp);color:var(--ink)}
+.k .i{font-size:13px;color:var(--muted)}.k .z{font-size:15px}
+.k.on{border-color:var(--margin);background:var(--soft)}
+.game{background:var(--card);border:2px dashed var(--ink);border-radius:14px;padding:20px;max-width:560px}
+.ch{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}
+.ch button{font-size:48px;padding:10px;border-radius:14px;border:2px solid var(--grid);background:var(--paper);cursor:pointer}
+.ch button.ok{border-color:var(--ok);background:var(--soft)}.ch button.no{border-color:var(--margin);opacity:.5}
+.msg{min-height:1.8em;font-weight:500}
+.go{font:500 15px "Noto Sans TC",sans-serif;padding:6px 18px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+.sl{display:grid;gap:10px;max-width:760px}
+.sr{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--grid);border-radius:10px;padding:10px 14px}
+.sf{font:700 19px/1.4 var(--disp);color:var(--ink)}
+.si{font-size:13px;color:var(--muted)}
+.sz{margin-left:auto;font-size:15px;text-align:right}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.homegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;max-width:820px}
+.hc{background:var(--card);border:1px solid var(--grid);border-top:4px solid var(--ink);border-radius:6px;padding:20px 22px}
+.hc-jp{border-top-color:var(--margin)}
+.hc .flag{font-size:40px;line-height:1.2}
+.hc h2{font-size:22px;margin:4px 0 6px}
+.hc p{margin:0 0 10px;color:var(--muted);font-size:15px}
+.hc ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hc li a{display:block;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:500}
+.hc li a:hover{background:var(--ink);color:var(--paper)}
+</style>
+</head>
+<body>
+<main>
+<h1>語言小教室</h1>
+<nav class="nav" id="nav" aria-label="頁面" hidden></nav>
+
+<section id="v-home">
+<p class="lead">選一種語言開始：每種語言都有發音或常用句子，還有給小朋友的圖卡與小遊戲。</p>
+<div class="homegrid">
+<div class="hc hc-fr">
+<div class="flag">🇫🇷</div><h2>法文 ・ Français</h2>
+<p>字母發音與規則、重音符號、常見字母組合，再加兩堂幼幼法文。</p>
+<ul><li><a href="#fr-alphabet">字母與發音</a></li><li><a href="#fr-kids">幼幼法文</a></li><li><a href="#fr-kids2">幼幼法文2</a></li></ul>
+</div>
+<div class="hc hc-jp">
+<div class="flag">🇯🇵</div><h2>日文 ・ 日本語</h2>
+<p>常用旅遊日文，再加兩堂幼幼日文。</p>
+<ul><li><a href="#jp-travel">旅遊日文</a></li><li><a href="#jp-kids">幼幼日文</a></li><li><a href="#jp-kids2">幼幼日文2</a></li></ul>
+</div>
+</div>
+</section>
+
+<section id="fr-v-alphabet" hidden>
+<p class="lead">法文 26 個字母的名稱、發音與基本規則。點圓形按鈕可聽字母名稱與範例單字（使用瀏覽器內建法語語音）。</p>
+<div class="tips">
+<h2>先記住這幾條</h2>
+<ul>
+<li>字尾的子音通常不發音，但 c、r、f、l 常常要發（可記成 CaReFuL）。</li>
+<li>重音多半落在整個詞的最後一個音節。</li>
+<li>h 永遠不發音；字尾不帶重音符號的 e 通常也不發音。</li>
+<li>後一個詞以母音開頭時，前一詞字尾的子音可能連起來唸（liaison）。</li>
+</ul>
+</div>
+<div class="bar" role="group" aria-label="篩選字母">
+<button type="button" data-f="all" aria-pressed="true">全部</button>
+<button type="button" data-f="v" aria-pressed="false">母音</button>
+<button type="button" data-f="c" aria-pressed="false">子音</button>
+</div>
+<div class="grid" id="fr-grid"></div>
+
+<div class="sec">
+<h2>重音符號</h2>
+<div class="wrap"><table id="fr-t-acc"><tr><th>字母</th><th>發音</th><th>說明與範例</th><th>聽</th></tr></table></div>
+</div>
+<div class="sec">
+<h2>常見字母組合</h2>
+<div class="wrap"><table id="fr-t-combo"><tr><th>組合</th><th>發音</th><th>範例</th><th>聽</th></tr></table></div>
+</div>
+<p class="note">中文注音只是方便記憶的近似值，無法完全等同法語發音；鼻化母音、/y/、/ʁ/ 建議多聽母語者的錄音。若瀏覽器沒有法語語音，播放鍵可能無聲。</p>
+</section>
+
+<section id="fr-v-kids" hidden>
+<p class="lead">給小朋友的第一堂法語課：用看的、用聽的、跟著說。點一下圖卡就會唸出來。</p>
+<div id="fr-kmount"></div>
+<div class="sec">
+<h2>小遊戲：聽一聽，選一選</h2>
+<div class="game">
+<p style="margin:0">按 ▶ 聽單字，再選出對的圖片。</p>
+<p style="margin:6px 0"><button class="play" id="fr-gplay" type="button" aria-label="播放題目">▶</button> <span id="fr-gscore" style="margin-left:8px;color:var(--muted)">答對 0 題</span></p>
+<div class="ch" id="fr-gch"></div>
+<p class="msg" id="fr-gmsg" aria-live="polite"></p>
+<button class="go" id="fr-gnext" type="button">下一題</button>
+</div>
+</div>
+</section>
+
+<section id="fr-v-kids2" hidden>
+<p class="lead">第二堂：食物、飲料、蔬果，還有每天都用得到的小句子。句子裡的名字與年齡可以換成自己的。</p>
+<div id="fr-kmount2"></div>
+<div id="fr-smount"></div>
+</section>
+<section id="jp-v-travel">
+<p class="lead">出發前先學這些：按 ▶ 聽句子，可以直接對店員、站務員說，也能把畫面給對方看。</p>
+<div class="tips">
+<h2>旅行中最好用的三件事</h2>
+<ul>
+<li>「すみません」可以叫店員、道歉、搭話，是最萬用的一句。</li>
+<li>點餐或要東西時，說「〜を ください」或「〜を おねがいします」就夠用。</li>
+<li>不確定怎麼說時，指著菜單、地圖或商品，加上「これ」（這個）也能溝通。</li>
+</ul>
+</div>
+<div id="jp-tsmount"></div>
+<div id="jp-tmount" style="margin-top:44px"></div>
+</section>
+
+<section id="jp-v-kids" hidden>
+<p class="lead">給小朋友的第一堂日語課：用看的、用聽的、跟著說。點一下圖卡就會唸出來。</p>
+<div id="jp-kmount"></div>
+<div class="sec">
+<h2>小遊戲：聽一聽，選一選</h2>
+<div class="game">
+<p style="margin:0">按 ▶ 聽單字，再選出對的圖片。</p>
+<p style="margin:6px 0"><button class="play" id="jp-gplay" type="button" aria-label="播放題目">▶</button> <span id="jp-gscore" style="margin-left:8px;color:var(--muted)">答對 0 題</span></p>
+<div class="ch" id="jp-gch"></div>
+<p class="msg" id="jp-gmsg" aria-live="polite"></p>
+<button class="go" id="jp-gnext" type="button">下一題</button>
+</div>
+</div>
+</section>
+
+<section id="jp-v-kids2" hidden>
+<p class="lead">第二堂：食物、飲料、蔬果，還有每天都用得到的小句子。句子裡的名字與年齡可以換成自己的。</p>
+<div id="jp-kmount2"></div>
+<div id="jp-smount"></div>
+</section>
+</main>
+<script>(function(){
+function say(t,r){
+  try{
+    var s=window.speechSynthesis;if(!s)return;
+    s.cancel();
+    var u=new SpeechSynthesisUtterance(t);u.lang="fr-FR";u.rate=r||.8;
+    var v=s.getVoices().filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf("fr")===0})[0];
+    if(v)u.voice=v;
+    s.speak(u);
+  }catch(e){}
+}
+function pb(s,label){return '<button class="play" type="button" aria-label="播放 '+label+'" data-s="'+s+'">▶</button>'}
+
+/* ---------- alphabet ---------- */
+var L=[
+["A","/a/","阿","a 發 /a/，嘴張大、舌頭放低。à、â 發音相同。","ami","/a.mi/","朋友","v","a","a"],
+["B","/be/","貝","同英文 b，雙唇爆破，不送氣。","bébé","/be.be/","嬰兒","c","bé","bébé"],
+["C","/se/","些","在 a、o、u 前發 /k/；在 e、i、y 前發 /s/。ç 一律發 /s/。","ciel","/sjɛl/","天空","c","cé","ciel"],
+["D","/de/","得","同英文 d，舌尖頂上齒背，不送氣。","date","/dat/","日期","c","dé","date"],
+["E","/ə/","（輕聲的「的」）","字尾的 e 通常不發音；é 發 /e/，è、ê 發 /ɛ/；單音節詞（le、de）發輕的 /ə/。","pomme","/pɔm/","蘋果","v","euh","pomme"],
+["F","/ɛf/","艾夫","同英文 f，上齒輕咬下唇。","fleur","/flœʁ/","花","c","effe","fleur"],
+["G","/ʒe/","熱","在 a、o、u 前發 /g/；在 e、i、y 前發 /ʒ/（類似「日」）。gn 發 /ɲ/。","rouge","/ʁuʒ/","紅色","c","gé","rouge"],
+["H","/aʃ/","阿須","永遠不發音。有「啞音 h」與「噓音 h」，後者不能連音。","hôtel","/o.tɛl/","旅館","c","ache","hôtel"],
+["I","/i/","衣","發 /i/，嘴角向兩側拉開。後接母音時常變成 /j/。","ici","/i.si/","這裡","v","i","ici"],
+["J","/ʒi/","吉","永遠發 /ʒ/，類似「日」但舌頭不用太捲。","jour","/ʒuʁ/","白天","c","ji","jour"],
+["K","/ka/","咖","發 /k/，主要出現在外來字。","kilo","/ki.lo/","公斤","c","ka","kilo"],
+["L","/ɛl/","艾勒","舌尖頂上齒背發 /l/。ill 常發 /j/，如 fille /fij/。","lune","/lyn/","月亮","c","elle","lune"],
+["M","/ɛm/","艾姆","發 /m/。接在母音後又接子音或在字尾時，前面母音變鼻音，m 不發。","mer","/mɛʁ/","海","c","emme","mer"],
+["N","/ɛn/","艾恩","發 /n/。n 在母音後接子音或字尾時，使母音鼻化。","nuit","/nɥi/","夜晚","c","enne","nuit"],
+["O","/o/","歐","閉口 /o/（字尾、ô、au、eau）或開口 /ɔ/（後接子音）。","rose","/ʁoz/","玫瑰","v","o","rose"],
+["P","/pe/","貝（較輕）","同 b 的位置但不振動聲帶，不送氣。字尾常不發音。","pain","/pɛ̃/","麵包","c","pé","pain"],
+["Q","/ky/","居","幾乎總與 u 連用，qu 發 /k/。","quatre","/katʁ/","四","c","ku","quatre"],
+["R","/ɛʁ/","愛赫","喉嚨後方的摩擦音 /ʁ/，像輕輕漱口，不要捲舌。","rue","/ʁy/","街道","c","erre","rue"],
+["S","/ɛs/","艾斯","字首或在子音旁發 /s/；兩個母音之間發 /z/；ss 發 /s/；字尾多不發音。","maison","/mɛ.zɔ̃/","房子","c","esse","maison"],
+["T","/te/","得（較輕）","舌尖頂上齒背，不送氣。-tion 常發 /sjɔ̃/；字尾通常不發音。","nation","/na.sjɔ̃/","國家","c","té","nation"],
+["U","/y/","於","嘴唇圓成「ㄨ」的形狀，舌頭卻發「ㄧ」的位置，近似國語的「ㄩ」。","tu","/ty/","你","v","u","tu"],
+["V","/ve/","維","同英文 v，上齒輕咬下唇並振動聲帶。","vin","/vɛ̃/","葡萄酒","c","vé","vin"],
+["W","/dubləve/","都不勒維","外來字專用，發 /w/ 或 /v/。","week-end","/wi.kɛnd/","週末","c","double vé","week-end"],
+["X","/iks/","衣克斯","通常發 /ks/；ex- 後接母音時發 /gz/；字尾常不發音。","taxi","/tak.si/","計程車","c","ixe","taxi"],
+["Y","/i.gʁɛk/","衣格黑克","在子音旁發 /i/；在字首或母音之間發 /j/。","stylo","/sti.lo/","原子筆","v","i grec","stylo"],
+["Z","/zɛd/","贊德","發 /z/，聲帶振動，像蜜蜂的嗡嗡聲。","zéro","/ze.ʁo/","零","c","zède","zéro"]
+];
+var g=document.getElementById("fr-grid");
+L.forEach(function(r){
+  var d=document.createElement("article");
+  d.className="card "+r[7];d.dataset.t=r[7];
+  d.innerHTML='<div class="top"><div class="big">'+r[0]+'<i>'+r[0].toLowerCase()+'</i></div>'
+   +'<div class="nm"><b>'+r[1]+'</b><br>近似：'+r[2]+'</div>'+pb(r[8],"字母 "+r[0])+'</div>'
+   +'<p class="rule">'+r[3]+'</p>'
+   +'<div class="ex"><span><em>'+r[4]+'</em> <small>'+r[5]+'・'+r[6]+'</small></span>'+pb(r[9],"單字 "+r[4])+'</div>';
+  g.appendChild(d);
+});
+var ACC=[
+["é","/e/","閉口，近似「ㄟ」","été","/e.te/","夏天"],
+["è、ê","/ɛ/","開口，近似「ㄝ」","père","/pɛʁ/","父親"],
+["à、â","/a/","發音同 a，à 常用來區分詞義","là","/la/","那裡"],
+["ù、û","/y/","û 發音同 u；ù 只出現在 où","où","/u/","哪裡"],
+["ô、î","/o/、/i/","發音不變，只是拼寫標記","hôtel","/o.tɛl/","旅館"],
+["ç","/s/","在 a、o、u 前也發 /s/","français","/fʁɑ̃.sɛ/","法語"],
+["ë、ï","分開唸","與前一個母音分開發音","Noël","/nɔ.ɛl/","聖誕節"]
+];
+var COM=[
+["ou","/u/","vous","/vu/","你們"],
+["oi","/wa/","moi","/mwa/","我"],
+["ai、ei","/ɛ/","mais","/mɛ/","但是"],
+["au、eau","/o/","beau","/bo/","美麗的"],
+["eu、œu","/ø/ 或 /œ/","deux","/dø/","二"],
+["ch","/ʃ/","chat","/ʃa/","貓"],
+["gn","/ɲ/","montagne","/mɔ̃.taɲ/","山"],
+["an、en","/ɑ̃/","enfant","/ɑ̃.fɑ̃/","小孩"],
+["on","/ɔ̃/","bon","/bɔ̃/","好的"],
+["in、ain、un","/ɛ̃/","pain","/pɛ̃/","麵包"],
+["qu","/k/","qui","/ki/","誰"],
+["ph","/f/","photo","/fo.to/","照片"]
+];
+var ta=document.getElementById("fr-t-acc"),tc=document.getElementById("fr-t-combo");
+ACC.forEach(function(r){ta.insertAdjacentHTML("beforeend",'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'：<em>'+r[3]+'</em> '+r[4]+'（'+r[5]+'）</td><td class="p">'+pb(r[3],r[3])+'</td></tr>')});
+COM.forEach(function(r){tc.insertAdjacentHTML("beforeend",'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td><em>'+r[2]+'</em> '+r[3]+'（'+r[4]+'）</td><td class="p">'+pb(r[2],r[2])+'</td></tr>')});
+
+document.getElementById("fr-v-alphabet").addEventListener("click",function(e){
+  var b=e.target.closest(".play");if(b)say(b.dataset.s);
+});
+var bs=document.querySelectorAll(".bar button");
+bs.forEach(function(b){
+  b.addEventListener("click",function(){
+    bs.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+    var f=b.dataset.f;
+    document.querySelectorAll(".card").forEach(function(c){c.hidden=(f!=="all"&&c.dataset.t!==f)});
+  });
+});
+
+/* ---------- kids ---------- */
+var K=[
+["打招呼",[
+["👋","Bonjour","/bɔ̃.ʒuʁ/","你好"],["🌙","Bonsoir","/bɔ̃.swaʁ/","晚上好"],["🛌","Bonne nuit","/bɔn.nɥi/","晚安"],
+["🙋","Au revoir","/o.ʁə.vwaʁ/","再見"],["🙏","Merci","/mɛʁ.si/","謝謝"],["😊","S’il te plaît","/sil.tə.plɛ/","請"],
+["✅","Oui","/wi/","是"],["❌","Non","/nɔ̃/","不是"]]],
+["數字 1 到 10",[
+["1","un","/œ̃/","一"],["2","deux","/dø/","二"],["3","trois","/tʁwa/","三"],["4","quatre","/katʁ/","四"],["5","cinq","/sɛ̃k/","五"],
+["6","six","/sis/","六"],["7","sept","/sɛt/","七"],["8","huit","/ɥit/","八"],["9","neuf","/nœf/","九"],["10","dix","/dis/","十"]]],
+["數字 11 到 20",[
+["11","onze","/ɔ̃z/","十一"],["12","douze","/duz/","十二"],["13","treize","/tʁɛz/","十三"],["14","quatorze","/ka.tɔʁz/","十四"],["15","quinze","/kɛ̃z/","十五"],
+["16","seize","/sɛz/","十六"],["17","dix-sept","/di.sɛt/","十七"],["18","dix-huit","/di.zɥit/","十八"],["19","dix-neuf","/diz.nœf/","十九"],["20","vingt","/vɛ̃/","二十"]]],
+["身體部位",[
+["🙂","tête","/tɛt/","頭"],["💇","cheveux","/ʃə.vø/","頭髮"],["👀","yeux","/jø/","眼睛"],["👃","nez","/ne/","鼻子"],["👄","bouche","/buʃ/","嘴巴"],["👂","oreille","/ɔ.ʁɛj/","耳朵"],
+["🦷","dent","/dɑ̃/","牙齒"],["💪","bras","/bʁa/","手臂"],["✋","main","/mɛ̃/","手"],["🦵","jambe","/ʒɑ̃b/","腿"],["🦶","pied","/pje/","腳"],["❤️","cœur","/kœʁ/","心"]]],
+["星期",[
+["週一","lundi","/lœ̃.di/","星期一"],["週二","mardi","/maʁ.di/","星期二"],["週三","mercredi","/mɛʁ.kʁə.di/","星期三"],["週四","jeudi","/ʒø.di/","星期四"],
+["週五","vendredi","/vɑ̃.dʁə.di/","星期五"],["週六","samedi","/sam.di/","星期六"],["週日","dimanche","/di.mɑ̃ʃ/","星期日"]]],
+["月份",[
+["⛄","janvier","/ʒɑ̃.vje/","一月"],["💝","février","/fe.vʁi.je/","二月"],["🌱","mars","/maʁs/","三月"],["🌧️","avril","/a.vʁil/","四月"],
+["🌸","mai","/mɛ/","五月"],["☀️","juin","/ʒɥɛ̃/","六月"],["🏖️","juillet","/ʒɥi.jɛ/","七月"],["🌻","août","/ut/","八月"],
+["🎒","septembre","/sɛp.tɑ̃bʁ/","九月"],["🎃","octobre","/ɔk.tɔbʁ/","十月"],["🍂","novembre","/nɔ.vɑ̃bʁ/","十一月"],["🎄","décembre","/de.sɑ̃bʁ/","十二月"]]],
+["天氣",[
+["☀️","il fait beau","/il.fɛ.bo/","天氣很好"],["☁️","il y a des nuages","/il.ja.de.nɥaʒ/","多雲"],["🌧️","il pleut","/il.plø/","下雨"],["❄️","il neige","/il.nɛʒ/","下雪"],
+["💨","il y a du vent","/il.ja.dy.vɑ̃/","有風"],["⛈️","un orage","/œ̃.nɔ.ʁaʒ/","雷雨"],["🥵","il fait chaud","/il.fɛ.ʃo/","很熱"],["🥶","il fait froid","/il.fɛ.fʁwa/","很冷"],["🌈","arc-en-ciel","/aʁ.kɑ̃.sjɛl/","彩虹"]]],
+["顏色",[
+["🔴","rouge","/ʁuʒ/","紅色"],["🔵","bleu","/blø/","藍色"],["🟡","jaune","/ʒon/","黃色"],["🟢","vert","/vɛʁ/","綠色"],
+["🟠","orange","/ɔ.ʁɑ̃ʒ/","橘色"],["🟣","violet","/vjɔ.lɛ/","紫色"],["⚫","noir","/nwaʁ/","黑色"],["⚪","blanc","/blɑ̃/","白色"]]],
+["動物",[
+["🐱","chat","/ʃa/","貓"],["🐶","chien","/ʃjɛ̃/","狗"],["🐦","oiseau","/wa.zo/","鳥"],["🐟","poisson","/pwa.sɔ̃/","魚"],
+["🐰","lapin","/la.pɛ̃/","兔子"],["🐮","vache","/vaʃ/","乳牛"],["🐴","cheval","/ʃə.val/","馬"],["🦆","canard","/ka.naʁ/","鴨子"]]],
+["家人",[
+["👩","maman","/ma.mɑ̃/","媽媽"],["👨","papa","/pa.pa/","爸爸"],["👶","bébé","/be.be/","寶寶"],
+["👵","grand-mère","/gʁɑ̃.mɛʁ/","外婆、奶奶"],["👴","grand-père","/gʁɑ̃.pɛʁ/","外公、爺爺"]]]
+];
+var K2=[
+["常見食物",[
+["🍞","pain","/pɛ̃/","麵包"],["🥐","croissant","/kʁwa.sɑ̃/","可頌"],["🧀","fromage","/fʁɔ.maʒ/","起司"],["🥚","œuf","/œf/","蛋"],
+["🍚","riz","/ʁi/","米飯"],["🍝","pâtes","/pat/","義大利麵"],["🍲","soupe","/sup/","湯"],["🍗","poulet","/pu.lɛ/","雞肉"],
+["🍟","frites","/fʁit/","薯條"],["🍰","gâteau","/ga.to/","蛋糕"],["🍪","biscuit","/bis.kɥi/","餅乾"],["🍦","glace","/glas/","冰淇淋"],["🍫","chocolat","/ʃɔ.kɔ.la/","巧克力"]]],
+["飲料",[
+["💧","eau","/o/","水"],["🥛","lait","/lɛ/","牛奶"],["🧃","jus","/ʒy/","果汁"],["🍵","thé","/te/","茶"],
+["☕","café","/ka.fe/","咖啡"],["🍋","limonade","/li.mɔ.nad/","檸檬汽水"],["🥤","soda","/sɔ.da/","汽水"]]],
+["蔬菜",[
+["🥕","carotte","/ka.ʁɔt/","紅蘿蔔"],["🍅","tomate","/tɔ.mat/","番茄"],["🥔","pomme de terre","/pɔm.də.tɛʁ/","馬鈴薯"],["🌽","maïs","/ma.is/","玉米"],
+["🥦","brocoli","/bʁɔ.kɔ.li/","花椰菜"],["🥒","concombre","/kɔ̃.kɔ̃bʁ/","小黃瓜"],["🧅","oignon","/ɔ.ɲɔ̃/","洋蔥"],["🍄","champignon","/ʃɑ̃.pi.ɲɔ̃/","蘑菇"],["🍆","aubergine","/o.bɛʁ.ʒin/","茄子"]]],
+["水果",[
+["🍎","pomme","/pɔm/","蘋果"],["🍌","banane","/ba.nan/","香蕉"],["🍓","fraise","/fʁɛz/","草莓"],
+["🍊","orange","/ɔ.ʁɑ̃ʒ/","橘子"],["🍇","raisin","/ʁɛ.zɛ̃/","葡萄"],["🍋","citron","/si.tʁɔ̃/","檸檬"],
+["🍑","pêche","/pɛʃ/","桃子"],["🍐","poire","/pwaʁ/","梨子"],["🍉","pastèque","/pas.tɛk/","西瓜"],["🍍","ananas","/a.na.na/","鳳梨"],["🍒","cerise","/sə.ʁiz/","櫻桃"],["🥭","mangue","/mɑ̃g/","芒果"]]]
+];
+var S=[
+["打招呼與自我介紹",[
+["Comment ça va ?","/kɔ.mɑ̃ sa va/","你好嗎？"],
+["Ça va bien, merci.","/sa va bjɛ̃ mɛʁ.si/","我很好，謝謝。"],
+["Comme ci, comme ça.","/kɔm si kɔm sa/","馬馬虎虎。"],
+["Je m’appelle Nico.","/ʒə ma.pɛl ni.ko/","我叫尼可。"],
+["Comment tu t’appelles ?","/kɔ.mɑ̃ ty ta.pɛl/","你叫什麼名字？"],
+["Enchanté !","/ɑ̃.ʃɑ̃.te/","很高興認識你！"],
+["J’ai quarante-cinq ans.","/ʒe ka.ʁɑ̃t.sɛ̃k ɑ̃/","我四十五歲。"]]],
+["日常小句",[
+["J’ai faim.","/ʒe fɛ̃/","我餓了。"],
+["J’ai soif.","/ʒe swaf/","我渴了。"],
+["J’aime les pommes.","/ʒɛm le pɔm/","我喜歡蘋果。"],
+["Qu’est-ce que c’est ?","/kɛs kə sɛ/","這是什麼？"],
+["C’est un chat.","/sɛ tœ̃ ʃa/","這是一隻貓。"],
+["Je ne comprends pas.","/ʒə nə kɔ̃.pʁɑ̃ pa/","我聽不懂。"],
+["Excuse-moi.","/ɛk.skyz mwa/","對不起、不好意思。"],
+["De rien.","/də ʁjɛ̃/","不客氣。"],
+["Je t’aime.","/ʒə tɛm/","我愛你。"]]]
+];
+function renderK(mount,data){
+  data.forEach(function(s,i){
+    var h='<div class="sec" style="margin-top:'+(i?32:0)+'px"><h2>'+s[0]+'</h2><div class="kgrid">';
+    s[1].forEach(function(w){h+='<button type="button" class="k" data-s="'+w[1]+'"><span class="e">'+w[0]+'</span><span class="f">'+w[1]+'</span><span class="i">'+w[2]+'</span><span class="z">'+w[3]+'</span></button>'});
+    mount.insertAdjacentHTML("beforeend",h+'</div></div>');
+  });
+  mount.addEventListener("click",function(e){
+    var b=e.target.closest(".k");if(!b)return;
+    say(b.dataset.s,.7);b.classList.add("on");setTimeout(function(){b.classList.remove("on")},700);
+  });
+}
+renderK(document.getElementById("fr-kmount"),K);
+renderK(document.getElementById("fr-kmount2"),K2);
+var sm=document.getElementById("fr-smount");
+S.forEach(function(s){
+  var h='<div class="sec" style="margin-top:32px"><h2>'+s[0]+'</h2><div class="sl">';
+  s[1].forEach(function(r){h+='<div class="sr">'+pb(r[0],r[0])+'<div><div class="sf">'+r[0]+'</div><div class="si">'+r[1]+'</div></div><div class="sz">'+r[2]+'</div></div>'});
+  sm.insertAdjacentHTML("beforeend",h+'</div></div>');
+});
+sm.addEventListener("click",function(e){var b=e.target.closest(".play");if(b)say(b.dataset.s,.75)});
+/* game: animals, fruits, colors */
+var pool=[];K.concat(K2).forEach(function(s){if(["顏色","動物","水果"].indexOf(s[0])>=0)s[1].forEach(function(w){if(w[1]!=="orange")pool.push(w)})});
+var cur=null,score=0,locked=false;
+var gch=document.getElementById("fr-gch"),gmsg=document.getElementById("fr-gmsg");
+function nextQ(){
+  locked=false;gmsg.textContent="";
+  var a=pool.slice().sort(function(){return Math.random()-.5}).slice(0,4);
+  cur=a[Math.floor(Math.random()*4)];
+  gch.innerHTML="";
+  a.forEach(function(w){
+    var b=document.createElement("button");b.type="button";b.textContent=w[0];b.setAttribute("aria-label",w[3]);
+    b.onclick=function(){
+      if(locked)return;
+      if(w===cur){locked=true;b.className="ok";score++;document.getElementById("fr-gscore").textContent="答對 "+score+" 題";gmsg.textContent="Bravo! 答對了：「"+cur[3]+"」";say("bravo",.9)}
+      else{b.className="no";gmsg.textContent="Essaie encore! 再試一次";say("essaie encore",.9)}
+    };
+    gch.appendChild(b);
+  });
+  setTimeout(function(){say(cur[1],.7)},150);
+}
+document.getElementById("fr-gplay").onclick=function(){if(cur)say(cur[1],.7)};
+document.getElementById("fr-gnext").onclick=nextQ;
+
+
+window.MOD=window.MOD||{};window.MOD.fr={kids:function(){if(!cur)nextQ()}};
+})();
+(function(){
+function say(t,r){
+  try{
+    var s=window.speechSynthesis;if(!s)return;
+    s.cancel();
+    var u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.rate=r||.8;
+    var v=s.getVoices().filter(function(x){return x.lang&&x.lang.toLowerCase().replace("_","-").indexOf("ja")===0})[0];
+    if(v)u.voice=v;
+    s.speak(u);
+  }catch(e){}
+}
+function pb(s,label){return '<button class="play" type="button" aria-label="播放 '+label+'" data-s="'+s+'">▶</button>'}
+function kata(s){return s.replace(/[\u3041-\u3096]/g,function(c){return String.fromCharCode(c.charCodeAt(0)+96)})}
+
+/* ---------- kids ---------- */
+var K=[
+["打招呼",[
+["👋","こんにちは","konnichiwa","你好（白天）"],["🌅","おはよう","ohayou","早安"],["🌙","こんばんは","konbanwa","晚上好"],["🛌","おやすみ","oyasumi","晚安"],
+["🙋","さようなら","sayounara","再見"],["🙏","ありがとう","arigatou","謝謝"],["😊","おねがいします","onegai shimasu","拜託、請"],
+["✅","はい","hai","是"],["❌","いいえ","iie","不是"]]],
+["數字 1 到 10",[
+["1","いち","ichi","一"],["2","に","ni","二"],["3","さん","san","三"],["4","よん","yon（也唸 shi）","四"],["5","ご","go","五"],
+["6","ろく","roku","六"],["7","なな","nana（也唸 shichi）","七"],["8","はち","hachi","八"],["9","きゅう","kyuu","九"],["10","じゅう","juu","十"]]],
+["數字 11 到 20",[
+["11","じゅういち","juu-ichi","十一"],["12","じゅうに","juu-ni","十二"],["13","じゅうさん","juu-san","十三"],["14","じゅうよん","juu-yon","十四"],["15","じゅうご","juu-go","十五"],
+["16","じゅうろく","juu-roku","十六"],["17","じゅうなな","juu-nana","十七"],["18","じゅうはち","juu-hachi","十八"],["19","じゅうきゅう","juu-kyuu","十九"],["20","にじゅう","ni-juu","二十"]]],
+["顏色",[
+["🔴","あか","aka","紅色"],["🔵","あお","ao","藍色"],["🟡","きいろ","kiiro","黃色"],["🟢","みどり","midori","綠色"],
+["🟠","オレンジ","orenji","橘色"],["🟣","むらさき","murasaki","紫色"],["⚫","くろ","kuro","黑色"],["⚪","しろ","shiro","白色"]]],
+["動物",[
+["🐱","ねこ","neko","貓"],["🐶","いぬ","inu","狗"],["🐦","とり","tori","鳥"],["🐟","さかな","sakana","魚"],
+["🐰","うさぎ","usagi","兔子"],["🐮","うし","ushi","牛"],["🐴","うま","uma","馬"],["🦆","あひる","ahiru","鴨子"]]],
+["身體部位",[
+["🙂","あたま","atama","頭"],["💇","かみ","kami","頭髮"],["👀","め","me","眼睛"],["👃","はな","hana","鼻子"],["👄","くち","kuchi","嘴巴"],["👂","みみ","mimi","耳朵"],
+["🦷","は","ha","牙齒"],["💪","うで","ude","手臂"],["✋","て","te","手"],["🦵","あし","ashi","腳、腿"],["❤️","こころ","kokoro","心"]]],
+["家人",[
+["👩","おかあさん","okaasan","媽媽"],["👨","おとうさん","otousan","爸爸"],["👶","あかちゃん","akachan","寶寶"],
+["👵","おばあさん","obaasan","奶奶、外婆"],["👴","おじいさん","ojiisan","爺爺、外公"]]],
+["星期",[
+["週一","げつようび","getsuyoubi","星期一"],["週二","かようび","kayoubi","星期二"],["週三","すいようび","suiyoubi","星期三"],["週四","もくようび","mokuyoubi","星期四"],
+["週五","きんようび","kinyoubi","星期五"],["週六","どようび","doyoubi","星期六"],["週日","にちようび","nichiyoubi","星期日"]]],
+["月份",[
+["⛄","いちがつ","ichigatsu","一月"],["💝","にがつ","nigatsu","二月"],["🌱","さんがつ","sangatsu","三月"],["🌧️","しがつ","shigatsu","四月"],
+["🌸","ごがつ","gogatsu","五月"],["☀️","ろくがつ","rokugatsu","六月"],["🏖️","しちがつ","shichigatsu","七月"],["🌻","はちがつ","hachigatsu","八月"],
+["🎒","くがつ","kugatsu","九月"],["🎃","じゅうがつ","juugatsu","十月"],["🍂","じゅういちがつ","juuichigatsu","十一月"],["🎄","じゅうにがつ","juunigatsu","十二月"]]],
+["天氣",[
+["☀️","はれ","hare","晴天"],["☁️","くもり","kumori","多雲"],["🌧️","あめ","ame","下雨"],["❄️","ゆき","yuki","下雪"],
+["💨","かぜ","kaze","有風"],["⛈️","かみなり","kaminari","打雷"],["🥵","あつい","atsui","很熱"],["🥶","さむい","samui","很冷"],["🌈","にじ","niji","彩虹"]]]
+];
+var K2=[
+["常見食物",[
+["🍚","ごはん","gohan","飯"],["🍙","おにぎり","onigiri","飯糰"],["🍣","すし","sushi","壽司"],["🍜","ラーメン","raamen","拉麵"],
+["🍞","パン","pan","麵包"],["🥚","たまご","tamago","蛋"],["🧀","チーズ","chiizu","起司"],["🍲","スープ","suupu","湯"],
+["🍗","とりにく","toriniku","雞肉"],["🍟","ポテト","poteto","薯條"],["🍰","ケーキ","keeki","蛋糕"],["🍪","クッキー","kukkii","餅乾"],
+["🍦","アイスクリーム","aisu kuriimu","冰淇淋"],["🍫","チョコレート","chokoreeto","巧克力"]]],
+["飲料",[
+["💧","みず","mizu","水"],["🥛","ぎゅうにゅう","gyuunyuu","牛奶"],["🧃","ジュース","juusu","果汁"],["🍵","おちゃ","ocha","茶"],
+["☕","コーヒー","koohii","咖啡"],["🥤","ソーダ","sooda","汽水"],["🍋","レモネード","remoneedo","檸檬汽水"]]],
+["蔬菜",[
+["🥕","にんじん","ninjin","紅蘿蔔"],["🍅","トマト","tomato","番茄"],["🥔","じゃがいも","jagaimo","馬鈴薯"],["🌽","とうもろこし","toumorokoshi","玉米"],
+["🥦","ブロッコリー","burokkorii","花椰菜"],["🥒","きゅうり","kyuuri","小黃瓜"],["🧅","たまねぎ","tamanegi","洋蔥"],["🍄","きのこ","kinoko","蘑菇"],["🍆","なす","nasu","茄子"]]],
+["水果",[
+["🍎","りんご","ringo","蘋果"],["🍌","バナナ","banana","香蕉"],["🍓","いちご","ichigo","草莓"],["🍊","みかん","mikan","橘子"],
+["🍇","ぶどう","budou","葡萄"],["🍋","レモン","remon","檸檬"],["🍑","もも","momo","桃子"],["🍐","なし","nashi","梨子"],
+["🍉","すいか","suika","西瓜"],["🍍","パイナップル","painappuru","鳳梨"],["🍒","さくらんぼ","sakuranbo","櫻桃"],["🥭","マンゴー","mangoo","芒果"]]]
+];
+var S=[
+["打招呼與自我介紹",[
+["おげんきですか？","ogenki desu ka?","你好嗎？"],
+["げんきです、ありがとう。","genki desu, arigatou.","我很好，謝謝。"],
+["まあまあです。","maamaa desu.","馬馬虎虎。"],
+["わたしは ニコ です。","watashi wa Niko desu.","我是尼可。"],
+["おなまえは なんですか？","onamae wa nan desu ka?","你叫什麼名字？"],
+["はじめまして。","hajimemashite.","初次見面，你好。"],
+["わたしは よんじゅうごさいです。","watashi wa yonjuugo sai desu.","我四十五歲。"]]],
+["日常小句",[
+["おなかが すきました。","onaka ga sukimashita.","我餓了。"],
+["のどが かわきました。","nodo ga kawakimashita.","我渴了。"],
+["りんごが すきです。","ringo ga suki desu.","我喜歡蘋果。"],
+["これは なんですか？","kore wa nan desu ka?","這是什麼？"],
+["これは ねこです。","kore wa neko desu.","這是一隻貓。"],
+["わかりません。","wakarimasen.","我不懂。"],
+["ごめんなさい。","gomen nasai.","對不起。"],
+["どういたしまして。","dou itashimashite.","不客氣。"],
+["だいすきです。","daisuki desu.","我最喜歡你（它）。"]]]
+];
+function renderK(mount,data){
+  data.forEach(function(s,i){
+    var h='<div class="sec" style="margin-top:'+(i?32:0)+'px"><h2>'+s[0]+'</h2><div class="kgrid">';
+    s[1].forEach(function(w){h+='<button type="button" class="k" data-s="'+w[1]+'"><span class="e">'+w[0]+'</span><span class="f">'+w[1]+'</span><span class="i">'+w[2]+'</span><span class="z">'+w[3]+'</span></button>'});
+    mount.insertAdjacentHTML("beforeend",h+'</div></div>');
+  });
+  mount.addEventListener("click",function(e){
+    var b=e.target.closest(".k");if(!b)return;
+    say(b.dataset.s,.7);b.classList.add("on");setTimeout(function(){b.classList.remove("on")},700);
+  });
+}
+renderK(document.getElementById("jp-kmount"),K);
+renderK(document.getElementById("jp-kmount2"),K2);
+var sm=document.getElementById("jp-smount");
+S.forEach(function(s){
+  var h='<div class="sec" style="margin-top:32px"><h2>'+s[0]+'</h2><div class="sl">';
+  s[1].forEach(function(r){h+='<div class="sr">'+pb(r[0],r[0])+'<div><div class="sf">'+r[0]+'</div><div class="si">'+r[1]+'</div></div><div class="sz">'+r[2]+'</div></div>'});
+  sm.insertAdjacentHTML("beforeend",h+'</div></div>');
+});
+sm.addEventListener("click",function(e){var b=e.target.closest(".play");if(b)say(b.dataset.s,.75)});
+
+/* ---------- travel ---------- */
+var TS=[
+["基本招呼與溝通",[
+["すみません。","sumimasen.","不好意思、打擾一下（也用來叫店員）。"],
+["ありがとうございます。","arigatou gozaimasu.","謝謝（較有禮貌）。"],
+["ごめんなさい。","gomen nasai.","對不起。"],
+["だいじょうぶです。","daijoubu desu.","沒關係、不用了。"],
+["えいごは はなせますか？","eigo wa hanasemasu ka?","你會說英文嗎？"],
+["にほんごは すこし わかります。","nihongo wa sukoshi wakarimasu.","我懂一點日文。"],
+["ゆっくり おねがいします。","yukkuri onegai shimasu.","請說慢一點。"],
+["もういちど おねがいします。","mou ichido onegai shimasu.","請再說一次。"],
+["わかりません。","wakarimasen.","我不懂。"]]],
+["交通與問路",[
+["えきは どこですか？","eki wa doko desu ka?","車站在哪裡？"],
+["トイレは どこですか？","toire wa doko desu ka?","廁所在哪裡？"],
+["ここへ いきたいです。","koko e ikitai desu.","我想去這裡（指著地圖或手機）。"],
+["これは しんじゅくに いきますか？","kore wa Shinjuku ni ikimasu ka?","這班車會到新宿嗎？"],
+["きっぷは いくらですか？","kippu wa ikura desu ka?","車票多少錢？"],
+["ここで おろして ください。","koko de oroshite kudasai.","請在這裡讓我下車（計程車）。"],
+["みちに まよいました。","michi ni mayoimashita.","我迷路了。"]]],
+["餐廳",[
+["ふたりです。","futari desu.","兩位。"],
+["メニューを おねがいします。","menyuu o onegai shimasu.","請給我菜單。"],
+["いただきます。","itadakimasu.","開動了（用餐前說）。"],
+["これを ください。","kore o kudasai.","請給我這個。"],
+["みずを ください。","mizu o kudasai.","請給我水。"],
+["アレルギーが あります。","arerugii ga arimasu.","我會過敏。"],
+["おいしいです。","oishii desu.","好吃。"],
+["ごちそうさまでした。","gochisousama deshita.","我吃飽了、謝謝招待（用餐後說）。"],
+["おかいけいを おねがいします。","okaikei o onegai shimasu.","請結帳。"],
+["カードは つかえますか？","kaado wa tsukaemasu ka?","可以刷卡嗎？"]]],
+["購物",[
+["いくらですか？","ikura desu ka?","多少錢？"],
+["ちょっと みているだけです。","chotto miteiru dake desu.","我只是看看。"],
+["しちゃくしても いいですか？","shichaku shite mo ii desu ka?","可以試穿嗎？"],
+["これの ちいさい サイズは ありますか？","kore no chiisai saizu wa arimasu ka?","這個有小一點的尺寸嗎？"],
+["めんぜいに なりますか？","menzei ni narimasu ka?","可以免稅嗎？"],
+["ふくろは いりません。","fukuro wa irimasen.","不用袋子。"]]],
+["住宿與緊急",[
+["チェックインを おねがいします。","chekku-in o onegai shimasu.","我要辦理入住。"],
+["ワイファイは ありますか？","waifai wa arimasu ka?","有 Wi-Fi 嗎？"],
+["たすけて ください！","tasukete kudasai!","請幫幫我！"],
+["びょういんは どこですか？","byouin wa doko desu ka?","醫院在哪裡？"],
+["パスポートを なくしました。","pasupooto o nakushimashita.","我弄丟護照了。"],
+["きゅうきゅうしゃを よんで ください。","kyuukyuusha o yonde kudasai.","請叫救護車。"]]]
+];
+var TK=[
+["地點與交通",[
+["🚉","えき","eki","車站"],["🚆","でんしゃ","densha","電車"],["🚌","バス","basu","公車"],["🚕","タクシー","takushii","計程車"],
+["✈️","くうこう","kuukou","機場"],["🏨","ホテル","hoteru","飯店"],["🚻","トイレ","toire","廁所"],["🏪","コンビニ","konbini","便利商店"],
+["🏥","びょういん","byouin","醫院"],["➡️","みぎ","migi","右"],["⬅️","ひだり","hidari","左"],["⬆️","まっすぐ","massugu","直走"]]],
+["金額（日圓）",[
+["¥100","ひゃくえん","hyaku-en","一百圓"],["¥1,000","せんえん","sen-en","一千圓"],["¥5,000","ごせんえん","gosen-en","五千圓"],["¥10,000","いちまんえん","ichiman-en","一萬圓"]]]
+];
+function renderS(mount,data){
+  data.forEach(function(s,i){
+    var h='<div class="sec" style="margin-top:'+(i?32:0)+'px"><h2>'+s[0]+'</h2><div class="sl">';
+    s[1].forEach(function(r){h+='<div class="sr">'+pb(r[0],r[0])+'<div><div class="sf">'+r[0]+'</div><div class="si">'+r[1]+'</div></div><div class="sz">'+r[2]+'</div></div>'});
+    mount.insertAdjacentHTML("beforeend",h+'</div></div>');
+  });
+  mount.addEventListener("click",function(e){var b=e.target.closest(".play");if(b)say(b.dataset.s,.75)});
+}
+renderS(document.getElementById("jp-tsmount"),TS);
+renderK(document.getElementById("jp-tmount"),TK);
+
+/* game: colors, animals, fruits */
+var pool=[];
+K.concat(K2).forEach(function(s){if(["顏色","動物","水果"].indexOf(s[0])>=0)s[1].forEach(function(w){pool.push(w)})});
+var cur=null,score=0,locked=false;
+var gch=document.getElementById("jp-gch"),gmsg=document.getElementById("jp-gmsg");
+function nextQ(){
+  locked=false;gmsg.textContent="";
+  var a=pool.slice().sort(function(){return Math.random()-.5}).slice(0,4);
+  cur=a[Math.floor(Math.random()*4)];
+  gch.innerHTML="";
+  a.forEach(function(w){
+    var b=document.createElement("button");b.type="button";b.textContent=w[0];b.setAttribute("aria-label",w[3]);
+    b.onclick=function(){
+      if(locked)return;
+      if(w===cur){locked=true;b.className="ok";score++;document.getElementById("jp-gscore").textContent="答對 "+score+" 題";gmsg.textContent="Sugoi! 答對了：「"+cur[3]+"」";say("すごい",.9)}
+      else{b.className="no";gmsg.textContent="もういちど！再試一次";say("もういちど",.9)}
+    };
+    gch.appendChild(b);
+  });
+  setTimeout(function(){say(cur[1],.7)},150);
+}
+document.getElementById("jp-gplay").onclick=function(){if(cur)say(cur[1],.7)};
+document.getElementById("jp-gnext").onclick=nextQ;
+
+
+window.MOD=window.MOD||{};window.MOD.jp={kids:function(){if(!cur)nextQ()}};
+})();
+
+(function(){
+var V={
+ "home":["v-home","","語言小教室","法文・日文小教室"],
+ "fr-alphabet":["fr-v-alphabet","fr","Alphabet français","法文字母與發音"],
+ "fr-kids":["fr-v-kids","fr","Le français pour les petits","幼幼法文"],
+ "fr-kids2":["fr-v-kids2","fr","Encore plus de français","幼幼法文2"],
+ "jp-travel":["jp-v-travel","jp","たびの にほんご","旅遊日文"],
+ "jp-kids":["jp-v-kids","jp","こどもの にほんご","幼幼日文"],
+ "jp-kids2":["jp-v-kids2","jp","もっと にほんご","幼幼日文2"]
+};
+var TABS={fr:[["fr-alphabet","字母與發音"],["fr-kids","幼幼法文"],["fr-kids2","幼幼法文2"]],jp:[["jp-travel","旅遊日文"],["jp-kids","幼幼日文"],["jp-kids2","幼幼日文2"]]};
+function route(){
+  var k=location.hash.slice(1);if(!V[k])k="home";
+  var d=V[k],main=document.querySelector("main");
+  main.className=d[1];
+  document.querySelectorAll("main > section").forEach(function(s){s.hidden=s.id!==d[0]});
+  var nav=document.getElementById("nav"),h="";
+  if(d[1]){h='<a href="#home">← 首頁</a>';TABS[d[1]].forEach(function(t){h+='<a href="#'+t[0]+'"'+(t[0]===k?' aria-current="page"':'')+'>'+t[1]+'</a>'})}
+  nav.innerHTML=h;nav.hidden=!d[1];
+  document.querySelector("h1").textContent=d[2];
+  document.title=d[3];
+  var m=window.MOD||{};
+  if(k==="fr-kids"&&m.fr)m.fr.kids();
+  if(k==="jp-kids"&&m.jp)m.jp.kids();
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);route();
+})();
+</script>
+</body>
+</html>
