@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>法文・日文・德文小教室</title>
+<title>法文・日文・德文・西班牙文小教室</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+JP:wght@700&display=swap">
 <style>
 :root{
@@ -22,7 +22,7 @@ body{margin:0;background-color:var(--paper);color:var(--text);font:400 16px/1.7 
 body::before{content:"";position:fixed;inset:0 auto 0 clamp(14px,6vw,64px);width:2px;background:var(--margin);opacity:.55;pointer-events:none}
 main{max-width:1080px;margin:0 auto;padding:28px clamp(28px,9vw,96px) 64px}
 h1{font:700 clamp(36px,7vw,64px)/1.15 var(--disp);color:var(--ink);margin:0 0 12px}
-main.fr,main.de{--disp:"Playfair Display",Georgia,serif}
+main.fr,main.de,main.es{--disp:"Playfair Display",Georgia,serif}
 h2{font:500 20px/1.3 "Noto Sans TC",sans-serif;margin:0 0 10px;color:var(--ink)}
 .lead{max-width:34em;color:var(--muted);margin:0 0 24px}
 .nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
@@ -77,6 +77,26 @@ th{background:var(--soft);font-weight:500}td.p{width:56px;text-align:center}
 .hc{background:var(--card);border:1px solid var(--grid);border-top:4px solid var(--ink);border-radius:6px;padding:20px 22px}
 .hc-jp{border-top-color:var(--margin)}
 .hc-de{border-top-color:#d4a017}
+.hc-es{border-top-color:#e4572e}
+.lg{margin:0 0 18px;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.ck{display:inline-flex;flex-direction:column;align-items:center;border-bottom:3px solid hsl(var(--h) 65% 52%);padding:2px 8px 1px;margin:2px 6px 2px 0;line-height:1.3}
+.ck b{font:700 19px/1.3 var(--disp);color:var(--text)}
+.ck small{font-size:11px;color:hsl(var(--h) 60% 38%)}
+.fm .ck b,.lg .ck b{font:500 15px "Noto Sans TC",sans-serif}
+@media (prefers-color-scheme:dark){.ck small{color:hsl(var(--h) 70% 72%)}}
+.pc{background:var(--card);border:1px solid var(--grid);border-radius:6px;padding:16px 18px;margin-bottom:18px;max-width:760px}
+.pc h3{font:500 18px "Noto Sans TC",sans-serif;color:var(--ink);margin:0 0 8px}
+.fm{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:6px}
+.pl{color:var(--muted);margin:0 4px}
+.pn{margin:6px 0 10px;font-size:15px}
+.pe{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px dashed var(--grid)}
+.cr{display:flex;flex-wrap:wrap}
+.sz2{font-size:15px}
+.cj{margin:8px 0 12px}.ch2{font-weight:500;margin-bottom:6px;color:var(--ink)}
+.cl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.cb{background:var(--soft);border:1px solid var(--grid);border-radius:8px;padding:6px 10px;cursor:pointer;color:var(--text);font:inherit;text-align:left}
+.cb i{font-style:normal;color:var(--muted);font-size:13px}.cb b{font:700 17px var(--disp);color:var(--ink)}
+
 .hc .flag{font-size:40px;line-height:1.2}
 .hc h2{font-size:22px;margin:4px 0 6px}
 .hc p{margin:0 0 10px;color:var(--muted);font-size:15px}
@@ -96,17 +116,22 @@ th{background:var(--soft);font-weight:500}td.p{width:56px;text-align:center}
 <div class="hc hc-fr">
 <div class="flag">🇫🇷</div><h2>法文 ・ Français</h2>
 <p>字母發音與規則、重音符號、常見字母組合，再加兩堂幼幼法文。</p>
-<ul><li><a href="#fr-alphabet">字母與發音</a></li><li><a href="#fr-kids">幼幼法文</a></li><li><a href="#fr-kids2">幼幼法文2</a></li></ul>
+<ul><li><a href="#fr-alphabet">字母與發音</a></li><li><a href="#fr-kids">幼幼法文</a></li><li><a href="#fr-kids2">幼幼法文2</a></li><li><a href="#fr-pat">基本句型</a></li></ul>
 </div>
 <div class="hc hc-jp">
 <div class="flag">🇯🇵</div><h2>日文 ・ 日本語</h2>
 <p>常用旅遊日文，再加兩堂幼幼日文。</p>
-<ul><li><a href="#jp-travel">旅遊日文</a></li><li><a href="#jp-kids">幼幼日文</a></li><li><a href="#jp-kids2">幼幼日文2</a></li></ul>
+<ul><li><a href="#jp-travel">旅遊日文</a></li><li><a href="#jp-kids">幼幼日文</a></li><li><a href="#jp-kids2">幼幼日文2</a></li><li><a href="#jp-pat">基本句型</a></li></ul>
 </div>
 <div class="hc hc-de">
 <div class="flag">🇩🇪</div><h2>德文 ・ Deutsch</h2>
 <p>字母發音與規則、變音符號、常見字母組合，再加兩堂幼幼德文。</p>
-<ul><li><a href="#de-alphabet">字母與發音</a></li><li><a href="#de-kids">幼幼德文</a></li><li><a href="#de-kids2">幼幼德文2</a></li></ul>
+<ul><li><a href="#de-alphabet">字母與發音</a></li><li><a href="#de-kids">幼幼德文</a></li><li><a href="#de-kids2">幼幼德文2</a></li><li><a href="#de-pat">基本句型</a></li></ul>
+</div>
+<div class="hc hc-es">
+<div class="flag">🇪🇸</div><h2>西班牙文 ・ Español</h2>
+<p>字母發音與規則、重音符號、常見字母組合，再加兩堂幼幼西文與基本句型。</p>
+<ul><li><a href="#es-alphabet">字母與發音</a></li><li><a href="#es-kids">幼幼西文</a></li><li><a href="#es-kids2">幼幼西文2</a></li><li><a href="#es-pat">基本句型</a></li></ul>
 </div>
 </div>
 </section>
@@ -242,6 +267,74 @@ th{background:var(--soft);font-weight:500}td.p{width:56px;text-align:center}
 <div id="de-kmount2"></div>
 <div id="de-smount"></div>
 </section>
+<section id="es-v-alphabet" hidden>
+<p class="lead">西班牙文 27 個字母（含 ñ）的名稱、發音與基本規則。點圓形按鈕可聽字母名稱與範例單字（使用瀏覽器內建西語語音）。IPA 以西班牙標準標示；拉丁美洲的 c、z（e、i 前）發 /s/。</p>
+<div class="tips">
+<h2>先記住這幾條</h2>
+<ul>
+<li>西班牙文拼寫幾乎等於發音，看到字就能唸。</li>
+<li>五個母音 a、e、i、o、u 永遠固定，短而清楚，不會變音。</li>
+<li>重音規則：以母音、n、s 結尾的字，重音在倒數第二音節；其他子音結尾的字，重音在最後一個音節；不符合規則的會標上重音符號（á é í ó ú）。</li>
+<li>h 不發音；問句與感嘆句的前後都要加符號：¿ ? ¡ !。</li>
+</ul>
+</div>
+<div class="bar" role="group" aria-label="篩選字母">
+<button type="button" data-f="all" aria-pressed="true">全部</button>
+<button type="button" data-f="v" aria-pressed="false">母音</button>
+<button type="button" data-f="c" aria-pressed="false">子音</button>
+</div>
+<div class="grid" id="es-grid"></div>
+<div class="sec">
+<h2>重音符號與特殊符號</h2>
+<div class="wrap"><table id="es-t-acc"><tr><th>符號</th><th>發音</th><th>說明與範例</th><th>聽</th></tr></table></div>
+</div>
+<div class="sec">
+<h2>常見字母組合</h2>
+<div class="wrap"><table id="es-t-combo"><tr><th>組合</th><th>發音</th><th>範例</th><th>聽</th></tr></table></div>
+</div>
+<p class="note">中文注音只是方便記憶的近似值，無法完全等同西語發音；舌尖顫音 rr 與 /θ/ 建議多聽母語者的錄音。若瀏覽器沒有西語語音，播放鍵可能無聲。</p>
+</section>
+
+<section id="es-v-kids" hidden>
+<p class="lead">給小朋友的第一堂西班牙語課：用看的、用聽的、跟著說。點一下圖卡就會唸出來。</p>
+<div id="es-kmount"></div>
+<div class="sec">
+<h2>小遊戲：聽一聽，選一選</h2>
+<div class="game">
+<p style="margin:0">按 ▶ 聽單字，再選出對的圖片。</p>
+<p style="margin:6px 0"><button class="play" id="es-gplay" type="button" aria-label="播放題目">▶</button> <span id="es-gscore" style="margin-left:8px;color:var(--muted)">答對 0 題</span></p>
+<div class="ch" id="es-gch"></div>
+<p class="msg" id="es-gmsg" aria-live="polite"></p>
+<button class="go" id="es-gnext" type="button">下一題</button>
+</div>
+</div>
+</section>
+
+<section id="es-v-kids2" hidden>
+<p class="lead">第二堂：食物、飲料、蔬果，還有每天都用得到的小句子。句子裡的名字與年齡可以換成自己的。</p>
+<div id="es-kmount2"></div>
+<div id="es-smount"></div>
+</section>
+<section id="fr-v-pat" hidden>
+<p class="lead">法文基本句型：每個例句都用顏色標出主詞、動詞、受詞等句子成分，點 ▶ 可以聽整句。</p>
+<div id="fr-pat"></div>
+</section>
+
+<section id="jp-v-pat" hidden>
+<p class="lead">日文基本句型：日文的動詞在句尾，詞與詞之間靠助詞連接。每個例句都標出各個成分，點 ▶ 可以聽整句。</p>
+<div id="jp-pat"></div>
+</section>
+
+<section id="de-v-pat" hidden>
+<p class="lead">德文基本句型：每個例句都用顏色標出主詞、動詞、受詞等句子成分，點 ▶ 可以聽整句。</p>
+<div id="de-pat"></div>
+</section>
+
+<section id="es-v-pat" hidden>
+<p class="lead">西班牙文基本句型：每個例句都用顏色標出主詞、動詞、受詞等句子成分，點 ▶ 可以聽整句。</p>
+<div id="es-pat"></div>
+</section>
+
 </main>
 <script>(function(){
 function say(t,r){
@@ -861,8 +954,381 @@ document.getElementById("de-gnext").onclick=nextQ;
 window.MOD=window.MOD||{};window.MOD.de={kids:function(){if(!cur)nextQ()}};
 })();
 (function(){
+function say(t,r){
+  try{
+    var s=window.speechSynthesis;if(!s)return;
+    s.cancel();
+    var u=new SpeechSynthesisUtterance(t);u.lang="es-ES";u.rate=r||.8;
+    var v=s.getVoices().filter(function(x){return x.lang&&x.lang.toLowerCase().replace("_","-").indexOf("es")===0})[0];
+    if(v)u.voice=v;
+    s.speak(u);
+  }catch(e){}
+}
+function pb(s,label){return '<button class="play" type="button" aria-label="播放 '+label+'" data-s="'+s+'">▶</button>'}
+var L=[
+["A","/a/","阿","發 /a/，嘴張大，永遠不變。","agua","/ˈaɣwa/","水","v","a"],
+["B","/be/","貝","與 v 發音相同：詞首或 m、n 之後是 /b/，母音之間變成輕柔的 /β/。","bien","/bjen/","好","c","be"],
+["C","/θe/","些","a、o、u 前發 /k/；e、i 前在西班牙發 /θ/（咬舌），拉美發 /s/。","casa","/ˈkasa/","房子","c","ce"],
+["D","/de/","得","詞首發 /d/；母音之間發輕柔的 /ð/（舌尖輕貼上下牙之間）。","dedo","/ˈdeðo/","手指","c","de"],
+["E","/e/","欸","發 /e/，短而清楚，不像英文會變成雙母音。","escuela","/esˈkwela/","學校","v","e"],
+["F","/ˈefe/","艾費","同英文 f，上齒輕咬下唇。","familia","/faˈmilja/","家庭","c","efe"],
+["G","/xe/","黑","a、o、u 前發 /g/；e、i 前發喉音 /x/（像較重的「ㄏ」）。gue、gui 的 u 不發音。","gato","/ˈɡato/","貓","c","ge"],
+["H","/ˈatʃe/","阿切","永遠不發音。ch 才發 /tʃ/。","hola","/ˈola/","你好","c","hache"],
+["I","/i/","衣","發 /i/，短而清楚。","isla","/ˈisla/","島","v","i"],
+["J","/ˈxota/","荷塔","永遠發喉音 /x/，像「ㄏ」。","jugo","/ˈxuɣo/","果汁","c","jota"],
+["K","/ka/","咖","只見於外來字，發 /k/。","kilo","/ˈkilo/","公斤","c","ka"],
+["L","/ˈele/","艾雷","舌尖頂上齒齦。ll 在多數地區發 /ʝ/（類似 y）。","luna","/ˈluna/","月亮","c","ele"],
+["M","/ˈeme/","艾梅","同 m，雙唇閉合。","mesa","/ˈmesa/","桌子","c","eme"],
+["N","/ˈene/","艾內","同 n，舌尖頂上齒齦。","noche","/ˈnotʃe/","夜晚","c","ene"],
+["Ñ","/ˈeɲe/","艾涅","發 /ɲ/，像「ㄋㄧ」連著唸，是獨立的字母。","niño","/ˈniɲo/","男孩","c","eñe"],
+["O","/o/","歐","發 /o/，短而清楚。","ojo","/ˈoxo/","眼睛","v","o"],
+["P","/pe/","杯（較輕）","同 p，不送氣。","pan","/pan/","麵包","c","pe"],
+["Q","/ku/","酷","只與 u 連用：que、qui 發 /ke/、/ki/，u 不發音。","queso","/ˈkeso/","起司","c","cu"],
+["R","/ˈere/","艾雷","單個 r 是舌尖輕彈 /ɾ/；詞首與 rr 是舌尖顫音 /r/。","pero","/ˈpeɾo/","但是","c","erre"],
+["S","/ˈese/","艾賽","發清晰的 /s/，不會變成 z。","sol","/sol/","太陽","c","ese"],
+["T","/te/","忒","同 t，不送氣，舌尖抵上齒。","tren","/tɾen/","火車","c","te"],
+["U","/u/","烏","發 /u/；在 gue、gui、que、qui 裡不發音。","uva","/ˈuβa/","葡萄","v","u"],
+["V","/ˈuβe/","烏貝","與 b 發音相同，上齒不咬下唇。","vaso","/ˈbaso/","杯子","c","uve"],
+["W","/ˈuβe ˈðoβle/","烏貝多伯雷","外來字專用，發 /w/ 或 /b/。","wifi","/ˈwifi/","Wi-Fi","c","uve doble"],
+["X","/ˈekis/","艾基斯","母音之間發 /ks/；少數地名（México）發 /x/。","taxi","/ˈtaksi/","計程車","c","equis"],
+["Y","/ʝe/","耶","作子音時像英文 y；單獨作「和」時發 /i/。","yo","/ʝo/","我","c","ye"],
+["Z","/ˈθeta/","些塔","西班牙發 /θ/（咬舌），拉美發 /s/。","zapato","/θaˈpato/","鞋子","c","zeta"]
+];
+var g=document.getElementById("es-grid");
+L.forEach(function(r){
+  var lo=r[0].toLowerCase(),d=document.createElement("article");
+  d.className="card "+r[7];d.dataset.t=r[7];
+  d.innerHTML='<div class="top"><div class="big">'+r[0]+(lo!==r[0]?'<i>'+lo+'</i>':'')+'</div>'
+   +'<div class="nm"><b>'+r[1]+'</b><br>近似：'+r[2]+'</div>'+pb(r[8],"字母 "+r[0])+'</div>'
+   +'<p class="rule">'+r[3]+'</p>'
+   +'<div class="ex"><span><em>'+r[4]+'</em> <small>'+r[5]+'・'+r[6]+'</small></span>'+pb(r[4],"單字 "+r[4])+'</div>';
+  g.appendChild(d);
+});
+var ACC=[
+["á é í ó ú","音值不變","只標出重音位置，也用來區分詞義","música","/ˈmusika/","音樂"],
+["ü","/w/","gue、gui 中的 u 不發音；加上 ü 就要發音","pingüino","/piŋˈɡwino/","企鵝"],
+["ñ","/ɲ/","獨立字母，不是 n 的變體","mañana","/maˈɲana/","明天、早晨"],
+["¿ ?　¡ !","不發音","問句與感嘆句要在句首加倒寫的符號","¿Cómo estás?","/ˈkomo esˈtas/","你好嗎？"]
+];
+var COM=[
+["ch","/tʃ/","chocolate","/tʃokoˈlate/","巧克力"],
+["ll","/ʝ/（多數地區）","calle","/ˈkaʝe/","街道"],
+["rr","/r/（舌尖顫音）","perro","/ˈpero/","狗"],
+["gue、gui","/ge/、/gi/（u 不發音）","guitarra","/ɡiˈtara/","吉他"],
+["que、qui","/ke/、/ki/（u 不發音）","queso","/ˈkeso/","起司"],
+["ge、gi","/xe/、/xi/","gente","/ˈxente/","人們"],
+["ce、ci","/θe/、/θi/（西班牙）；/se/、/si/（拉美）","cielo","/ˈθjelo/","天空"],
+["z","/θ/（西班牙）；/s/（拉美）","zapato","/θaˈpato/","鞋子"],
+["h","不發音","hombre","/ˈombɾe/","男人"],
+["j","/x/","jamón","/xaˈmon/","火腿"],
+["v","同 b，/b/","vino","/ˈbino/","葡萄酒"],
+["ua、ie、io 等","雙母音，連成一拍","bueno","/ˈbweno/","好的"]
+];
+var ta=document.getElementById("es-t-acc"),tc=document.getElementById("es-t-combo");
+ACC.forEach(function(r){ta.insertAdjacentHTML("beforeend",'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'：<em>'+r[3]+'</em> '+r[4]+'（'+r[5]+'）</td><td class="p">'+pb(r[3],r[3])+'</td></tr>')});
+COM.forEach(function(r){tc.insertAdjacentHTML("beforeend",'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td><em>'+r[2]+'</em> '+r[3]+'（'+r[4]+'）</td><td class="p">'+pb(r[2],r[2])+'</td></tr>')});
+document.getElementById("es-v-alphabet").addEventListener("click",function(e){
+  var b=e.target.closest(".play");if(b)say(b.dataset.s);
+});
+var bs=document.querySelectorAll("#es-v-alphabet .bar button");
+bs.forEach(function(b){
+  b.addEventListener("click",function(){
+    bs.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+    var f=b.dataset.f;
+    document.querySelectorAll("#es-grid .card").forEach(function(c){c.hidden=(f!=="all"&&c.dataset.t!==f)});
+  });
+});
+
+var K=[
+["打招呼",[
+["👋","Hola","/ˈola/","你好"],["🌅","Buenos días","/ˈbwenos ˈdias/","早安"],["🌞","Buenas tardes","/ˈbwenas ˈtaɾdes/","午安"],["🌙","Buenas noches","/ˈbwenas ˈnotʃes/","晚上好、晚安"],
+["🙋","Adiós","/aˈðjos/","再見"],["🙏","Gracias","/ˈɡɾasjas/","謝謝"],["😊","Por favor","/poɾ faˈβoɾ/","請"],["✅","Sí","/si/","是"],["❌","No","/no/","不是"]]],
+["數字 1 到 10",[
+["1","uno","/ˈuno/","一"],["2","dos","/dos/","二"],["3","tres","/tɾes/","三"],["4","cuatro","/ˈkwatɾo/","四"],["5","cinco","/ˈθiŋko/","五"],
+["6","seis","/seis/","六"],["7","siete","/ˈsjete/","七"],["8","ocho","/ˈotʃo/","八"],["9","nueve","/ˈnweβe/","九"],["10","diez","/djeθ/","十"]]],
+["數字 11 到 20",[
+["11","once","/ˈonθe/","十一"],["12","doce","/ˈdoθe/","十二"],["13","trece","/ˈtɾeθe/","十三"],["14","catorce","/kaˈtoɾθe/","十四"],["15","quince","/ˈkinθe/","十五"],
+["16","dieciséis","/djeθiˈseis/","十六"],["17","diecisiete","/djeθiˈsjete/","十七"],["18","dieciocho","/djeθiˈotʃo/","十八"],["19","diecinueve","/djeθiˈnweβe/","十九"],["20","veinte","/ˈbeinte/","二十"]]],
+["顏色",[
+["🔴","rojo","/ˈroxo/","紅色"],["🔵","azul","/aˈθul/","藍色"],["🟡","amarillo","/amaˈɾiʝo/","黃色"],["🟢","verde","/ˈbeɾðe/","綠色"],
+["🟠","naranja","/naˈɾaŋxa/","橘色"],["🟣","morado","/moˈɾaðo/","紫色"],["⚫","negro","/ˈneɣɾo/","黑色"],["⚪","blanco","/ˈblaŋko/","白色"]]],
+["動物",[
+["🐱","gato","/ˈɡato/","貓"],["🐶","perro","/ˈpero/","狗"],["🐦","pájaro","/ˈpaxaɾo/","鳥"],["🐟","pez","/peθ/","魚"],
+["🐰","conejo","/koˈnexo/","兔子"],["🐮","vaca","/ˈbaka/","乳牛"],["🐴","caballo","/kaˈβaʝo/","馬"],["🦆","pato","/ˈpato/","鴨子"],
+["🐻","oso","/ˈoso/","熊"],["🐷","cerdo","/ˈθeɾðo/","豬"]]],
+["身體部位",[
+["🙂","cabeza","/kaˈβeθa/","頭"],["💇","pelo","/ˈpelo/","頭髮"],["👀","ojos","/ˈoxos/","眼睛"],["👃","nariz","/naˈɾiθ/","鼻子"],["👄","boca","/ˈboka/","嘴巴"],["👂","oreja","/oˈɾexa/","耳朵"],
+["🦷","diente","/ˈdjente/","牙齒"],["💪","brazo","/ˈbɾaθo/","手臂"],["✋","mano","/ˈmano/","手"],["🦵","pierna","/ˈpjeɾna/","腿"],["🦶","pie","/pje/","腳"],["❤️","corazón","/koɾaˈθon/","心"]]],
+["家人",[
+["👩","mamá","/maˈma/","媽媽"],["👨","papá","/paˈpa/","爸爸"],["👶","bebé","/beˈβe/","寶寶"],
+["👵","abuela","/aˈβwela/","奶奶、外婆"],["👴","abuelo","/aˈβwelo/","爺爺、外公"]]],
+["星期",[
+["週一","lunes","/ˈlunes/","星期一"],["週二","martes","/ˈmaɾtes/","星期二"],["週三","miércoles","/ˈmjeɾkoles/","星期三"],["週四","jueves","/ˈxweβes/","星期四"],
+["週五","viernes","/ˈbjeɾnes/","星期五"],["週六","sábado","/ˈsaβaðo/","星期六"],["週日","domingo","/doˈmiŋɡo/","星期日"]]],
+["月份",[
+["⛄","enero","/eˈneɾo/","一月"],["💝","febrero","/feˈβɾeɾo/","二月"],["🌱","marzo","/ˈmaɾθo/","三月"],["🌧️","abril","/aˈβɾil/","四月"],
+["🌸","mayo","/ˈmaʝo/","五月"],["☀️","junio","/ˈxunjo/","六月"],["🏖️","julio","/ˈxuljo/","七月"],["🌻","agosto","/aˈɣosto/","八月"],
+["🎒","septiembre","/sepˈtjembɾe/","九月"],["🎃","octubre","/okˈtuβɾe/","十月"],["🍂","noviembre","/noˈβjembɾe/","十一月"],["🎄","diciembre","/diˈθjembɾe/","十二月"]]],
+["天氣",[
+["☀️","Hace sol","/ˈaθe sol/","出太陽"],["☁️","Está nublado","/esˈta nuˈβlaðo/","多雲"],["🌧️","Llueve","/ˈʝweβe/","下雨"],["❄️","Nieva","/ˈnjeβa/","下雪"],
+["💨","Hace viento","/ˈaθe ˈbjento/","有風"],["⛈️","Hay tormenta","/ai toɾˈmenta/","雷雨"],["🥵","Hace calor","/ˈaθe kaˈloɾ/","很熱"],["🥶","Hace frío","/ˈaθe ˈfɾio/","很冷"],["🌈","arcoíris","/aɾkoˈiɾis/","彩虹"]]]
+];
+var K2=[
+["常見食物",[
+["🍞","pan","/pan/","麵包"],["🥚","huevo","/ˈweβo/","蛋"],["🧀","queso","/ˈkeso/","起司"],["🍚","arroz","/aˈroθ/","米飯"],
+["🍝","pasta","/ˈpasta/","義大利麵"],["🍲","sopa","/ˈsopa/","湯"],["🍗","pollo","/ˈpoʝo/","雞肉"],["🍖","jamón","/xaˈmon/","火腿"],
+["🥘","paella","/paˈeʝa/","西班牙海鮮飯"],["🍟","patatas fritas","/paˈtatas ˈfɾitas/","薯條"],["🍰","pastel","/pasˈtel/","蛋糕"],["🍪","galleta","/ɡaˈʝeta/","餅乾"],
+["🍦","helado","/eˈlaðo/","冰淇淋"],["🍫","chocolate","/tʃokoˈlate/","巧克力"]]],
+["飲料",[
+["💧","agua","/ˈaɣwa/","水"],["🥛","leche","/ˈletʃe/","牛奶"],["🧃","jugo","/ˈxuɣo/","果汁"],["🍵","té","/te/","茶"],
+["☕","café","/kaˈfe/","咖啡"],["🍋","limonada","/limoˈnaða/","檸檬汽水"],["🥤","refresco","/reˈfɾesko/","汽水"]]],
+["蔬菜",[
+["🥕","zanahoria","/θanaˈoɾja/","紅蘿蔔"],["🍅","tomate","/toˈmate/","番茄"],["🥔","patata","/paˈtata/","馬鈴薯"],["🌽","maíz","/maˈiθ/","玉米"],
+["🥦","brócoli","/ˈbɾokoli/","花椰菜"],["🥒","pepino","/peˈpino/","小黃瓜"],["🧅","cebolla","/θeˈβoʝa/","洋蔥"],["🍄","champiñón","/tʃampiˈɲon/","蘑菇"],["🍆","berenjena","/beɾenˈxena/","茄子"]]],
+["水果",[
+["🍎","manzana","/manˈθana/","蘋果"],["🍌","plátano","/ˈplatano/","香蕉"],["🍓","fresa","/ˈfɾesa/","草莓"],["🍊","naranja","/naˈɾaŋxa/","橘子"],
+["🍇","uva","/ˈuβa/","葡萄"],["🍋","limón","/liˈmon/","檸檬"],["🍑","melocotón","/melokoˈton/","桃子"],["🍐","pera","/ˈpeɾa/","梨子"],
+["🍉","sandía","/sanˈdia/","西瓜"],["🍍","piña","/ˈpiɲa/","鳳梨"],["🍒","cereza","/θeˈɾeθa/","櫻桃"],["🥭","mango","/ˈmaŋɡo/","芒果"]]]
+];
+var S=[
+["打招呼與自我介紹",[
+["¿Cómo estás?","/ˈkomo esˈtas/","你好嗎？"],
+["Bien, gracias.","/bjen ˈɡɾasjas/","我很好，謝謝。"],
+["Más o menos.","/mas o ˈmenos/","馬馬虎虎。"],
+["Me llamo Nico.","/me ˈʝamo ˈniko/","我叫尼可。"],
+["¿Cómo te llamas?","/ˈkomo te ˈʝamas/","你叫什麼名字？"],
+["¡Mucho gusto!","/ˈmutʃo ˈɡusto/","很高興認識你！"],
+["Tengo cuarenta y cinco años.","/ˈteŋɡo kwaˈɾenta i ˈθiŋko ˈaɲos/","我四十五歲。"]]],
+["日常小句",[
+["Tengo hambre.","/ˈteŋɡo ˈambɾe/","我餓了。"],
+["Tengo sed.","/ˈteŋɡo sed/","我渴了。"],
+["Me gustan las manzanas.","/me ˈɡustan las manˈθanas/","我喜歡蘋果。"],
+["¿Qué es esto?","/ke es ˈesto/","這是什麼？"],
+["Es un gato.","/es un ˈɡato/","這是一隻貓。"],
+["No entiendo.","/no enˈtjendo/","我不懂。"],
+["Perdón.","/peɾˈðon/","對不起、不好意思。"],
+["De nada.","/de ˈnaða/","不客氣。"],
+["Te quiero.","/te ˈkjeɾo/","我愛你、我喜歡你。"]]]
+];
+function renderK(mount,data){
+  data.forEach(function(s,i){
+    var h='<div class="sec" style="margin-top:'+(i?32:0)+'px"><h2>'+s[0]+'</h2><div class="kgrid">';
+    s[1].forEach(function(w){h+='<button type="button" class="k" data-s="'+w[1]+'"><span class="e">'+w[0]+'</span><span class="f">'+w[1]+'</span><span class="i">'+w[2]+'</span><span class="z">'+w[3]+'</span></button>'});
+    mount.insertAdjacentHTML("beforeend",h+'</div></div>');
+  });
+  mount.addEventListener("click",function(e){
+    var b=e.target.closest(".k");if(!b)return;
+    say(b.dataset.s,.7);b.classList.add("on");setTimeout(function(){b.classList.remove("on")},700);
+  });
+}
+renderK(document.getElementById("es-kmount"),K);
+renderK(document.getElementById("es-kmount2"),K2);
+var sm=document.getElementById("es-smount");
+S.forEach(function(s){
+  var h='<div class="sec" style="margin-top:32px"><h2>'+s[0]+'</h2><div class="sl">';
+  s[1].forEach(function(r){h+='<div class="sr">'+pb(r[0],r[0])+'<div><div class="sf">'+r[0]+'</div><div class="si">'+r[1]+'</div></div><div class="sz">'+r[2]+'</div></div>'});
+  sm.insertAdjacentHTML("beforeend",h+'</div></div>');
+});
+sm.addEventListener("click",function(e){var b=e.target.closest(".play");if(b)say(b.dataset.s,.75)});
+
+var pool=[];
+K.concat(K2).forEach(function(s){if(["顏色","動物","水果"].indexOf(s[0])>=0)s[1].forEach(function(w){pool.push(w)})});
+var cur=null,score=0,locked=false;
+var gch=document.getElementById("es-gch"),gmsg=document.getElementById("es-gmsg");
+function nextQ(){
+  locked=false;gmsg.textContent="";
+  var a=pool.slice().sort(function(){return Math.random()-.5}).slice(0,4);
+  cur=a[Math.floor(Math.random()*4)];
+  gch.innerHTML="";
+  a.forEach(function(w){
+    var b=document.createElement("button");b.type="button";b.textContent=w[0];b.setAttribute("aria-label",w[3]);
+    b.onclick=function(){
+      if(locked)return;
+      if(w===cur){locked=true;b.className="ok";score++;document.getElementById("es-gscore").textContent="答對 "+score+" 題";gmsg.textContent="¡Muy bien! 答對了：「"+cur[3]+"」";say("muy bien",.9)}
+      else{b.className="no";gmsg.textContent="¡Inténtalo otra vez! 再試一次";say("inténtalo otra vez",.9)}
+    };
+    gch.appendChild(b);
+  });
+  setTimeout(function(){say(cur[1],.7)},150);
+}
+document.getElementById("es-gplay").onclick=function(){if(cur)say(cur[1],.7)};
+document.getElementById("es-gnext").onclick=nextQ;
+window.MOD=window.MOD||{};window.MOD.es={kids:function(){if(!cur)nextQ()}};
+})();
+(function(){
+var HUE={主詞:210,動詞:350,受詞:140,補語:35,形容詞:35,名詞:100,冠詞:60,否定:0,疑問詞:285,助詞:310,時間:20,地點:180,副詞:260,助動詞:330,代名詞:230};
+function sayL(code,t){
+  try{
+    var s=window.speechSynthesis;if(!s)return;
+    s.cancel();
+    var u=new SpeechSynthesisUtterance(t);u.lang=code;u.rate=.8;
+    var vs=s.getVoices().filter(function(x){return x.lang&&x.lang.toLowerCase().replace("_","-").indexOf(code.slice(0,2))===0});
+    var v=vs.filter(function(x){return x.lang.toLowerCase().replace("_","-")===code.toLowerCase()})[0]||vs[0];
+    if(v)u.voice=v;
+    s.speak(u);
+  }catch(e){}
+}
+function hue(r){return HUE[r]===undefined?220:HUE[r]}
+function ck(t,r,l,small){return '<span class="ck" style="--h:'+hue(r)+'"><b>'+t+'</b>'+(small===false?'':'<small>'+l+'</small>')+'</span>'}
+function render(code,id,data,jn){
+  var m=document.getElementById(id),roles={},html="";
+  data.forEach(function(p){
+    var h='<div class="pc"><h3>'+p[0]+'</h3><div class="fm">';
+    p[1].split(" ").forEach(function(r,j){h+=(j?'<span class="pl">＋</span>':'')+ck(r,r,r,false);roles[r]=1});
+    h+='</div><p class="pn">'+p[2]+'</p>';
+    (p[4]||[]).forEach(function(t){
+      h+='<div class="cj"><div class="ch2">'+t[0]+'</div><div class="cl">';
+      t[1].forEach(function(x){h+='<button type="button" class="cb" data-s="'+(x[2]||x[0]+" "+x[1])+'"><i>'+x[0]+'</i> <b>'+x[1]+'</b></button>'});
+      h+='</div></div>';
+    });
+    p[3].forEach(function(e){
+      var cs=e[0].split("/").map(function(c){var a=c.split(":");return{t:a[0],r:a[1],l:a[2]||a[1]}}),say="",row="";
+      cs.forEach(function(c,k){if(k&&!/’$/.test(cs[k-1].t))say+=jn;say+=c.t;row+=ck(c.t,c.r,c.l);roles[c.r]=1});
+      h+='<div class="pe"><button class="play" type="button" aria-label="播放 '+say+'" data-s="'+say+'">▶</button><div><div class="cr">'+row+'</div>'+(e[2]?'<div class="si">'+e[2]+'</div>':'')+'<div class="sz2">'+e[1]+'</div></div></div>';
+    });
+    html+=h+'</div>';
+  });
+  var lg='<div class="lg">顏色代表句子成分：';
+  Object.keys(roles).forEach(function(r){lg+=ck(r,r,r,false)});
+  m.innerHTML=lg+'</div>'+html;
+  m.addEventListener("click",function(e){var b=e.target.closest(".play,.cb");if(b)sayL(code,b.dataset.s)});
+}
+
+var FR=[
+["1. 基本語序：主詞 + 動詞 + 受詞","主詞 動詞 受詞","法文和中文一樣是「誰＋做什麼＋做的對象」的順序（SVO）。動詞要依主詞變化（je mange、nous mangeons），名詞前通常要加冠詞（un、une、le、la）。",[
+["Je:主詞/mange:動詞/une pomme:受詞","我吃一顆蘋果。"],
+["Tu:主詞/aimes:動詞/le chocolat:受詞","你喜歡巧克力。"],
+["Nous:主詞/parlons:動詞/français:受詞","我們說法語。"],
+["Elle:主詞/lit:動詞/un livre:受詞","她讀一本書。"]]],
+["2. 兩個最重要的動詞：être（是）與 avoir（有）","主詞 動詞 受詞","這兩個動詞不規則，要直接背。點下面的按鈕可以聽。",[
+["J’:主詞/ai:動詞:動詞 avoir/un chat:受詞","我有一隻貓。"],
+["Il:主詞/a:動詞:動詞 avoir/faim:受詞","他餓了（直譯：他有飢餓）。"]],
+[["être（是）",[["je","suis"],["tu","es"],["il / elle","est","il est"],["nous","sommes"],["vous","êtes"],["ils / elles","sont","ils sont"]]],
+["avoir（有）",[["j’","ai","j’ai"],["tu","as"],["il / elle","a","il a"],["nous","avons"],["vous","avez"],["ils / elles","ont","ils ont"]]]]],
+["3.「是」的句型：主詞 + être + 名詞／形容詞","主詞 動詞 補語","être 後面接身分（名詞）或狀態（形容詞）。形容詞要與主詞的陰陽性、單複數一致：content（男）、contente（女）、contents（複數）。",[
+["Je:主詞/suis:動詞:動詞 être/étudiant:補語:名詞","我是學生。"],
+["Elle:主詞/est:動詞:動詞 être/contente:形容詞","她很開心。"],
+["Ils:主詞/sont:動詞:動詞 être/grands:形容詞","他們很高。"]]],
+["4. 否定句：ne + 動詞 + pas","主詞 否定 動詞 否定 受詞","把動詞夾在 ne 和 pas 中間。動詞以母音或 h 開頭時，ne 變成 n’。口語中 ne 常被省略。",[
+["Je:主詞/ne:否定/parle:動詞/pas:否定/anglais:受詞","我不說英語。"],
+["Tu:主詞/n’:否定/aimes:動詞/pas:否定/le café:受詞","你不喜歡咖啡。"],
+["Nous:主詞/ne:否定/mangeons:動詞/pas:否定/de viande:受詞","我們不吃肉。"]]],
+["5. 疑問句：三種問法","疑問詞 主詞 動詞","①口語最常用：語調上揚。②句首加 Est-ce que。③用疑問詞開頭（où 哪裡、comment 如何、quand 何時、pourquoi 為什麼）。",[
+["Tu:主詞/aimes:動詞/le thé:受詞","你喜歡茶嗎？（語調上揚）"],
+["Est-ce que:疑問詞/tu:主詞/aimes:動詞/le thé:受詞","你喜歡茶嗎？"],
+["Où:疑問詞/est:動詞/la gare:主詞","車站在哪裡？"],
+["Comment:疑問詞/tu:主詞/t’appelles:動詞","你叫什麼名字？"]]],
+["6. 形容詞的位置：冠詞 + 名詞 + 形容詞","冠詞 名詞 形容詞","大多數形容詞放在名詞後面；常用的 grand、petit、beau、bon、jeune、vieux 等放在名詞前面。形容詞都要和名詞一致。",[
+["Une:冠詞/pomme:名詞/rouge:形容詞","一顆紅蘋果。"],
+["Un:冠詞/chat:名詞/noir:形容詞","一隻黑貓。"],
+["Un:冠詞/grand:形容詞/chat:名詞","一隻大貓。"],
+["Une:冠詞/petite:形容詞/maison:名詞","一間小房子。"]]]
+];
+
+var JP=[
+["1. 基本語序：主詞 ＋ 受詞 ＋ 動詞","主詞 助詞 受詞 助詞 動詞","日文的動詞放在句尾。每個詞後面接「助詞」標明它的角色：は（主題）、が（主詞）、を（動作的對象）。主詞常被省略。",[
+["わたし:主詞/は:助詞/りんご:受詞/を:助詞/たべます:動詞","我吃蘋果。","watashi wa ringo o tabemasu."],
+["ねこ:主詞/が:助詞/さかな:受詞/を:助詞/たべます:動詞","貓吃魚。","neko ga sakana o tabemasu."],
+["ともだち:主詞/は:助詞/ほん:受詞/を:助詞/よみます:動詞","朋友讀書。","tomodachi wa hon o yomimasu."]]],
+["2.「A は B です」：名詞句","主詞 助詞 補語 動詞","最基本的「是」句。です 相當於「是」，放在句尾。",[
+["わたし:主詞/は:助詞/がくせい:補語/です:動詞","我是學生。","watashi wa gakusei desu."],
+["これ:主詞/は:助詞/ほん:補語/です:動詞","這是書。","kore wa hon desu."],
+["ニコさん:主詞/は:助詞/せんせい:補語/です:動詞","尼可先生是老師。","Niko-san wa sensei desu."]]],
+["3. 形容詞句：A は 形容詞 です","主詞 助詞 形容詞 動詞","い形容詞（おいしい、あつい）可直接接 です；な形容詞（しずか、きれい）去掉「な」後接 です。",[
+["りんご:主詞/は:助詞/おいしい:形容詞/です:動詞","蘋果好吃。","ringo wa oishii desu."],
+["きょう:時間/は:助詞/あつい:形容詞/です:動詞","今天很熱。","kyou wa atsui desu."],
+["ここ:主詞/は:助詞/しずか:形容詞/です:動詞","這裡很安靜。","koko wa shizuka desu."]]],
+["4. 否定句：ません／ではありません","主詞 助詞 受詞 助詞 動詞","動詞 ます 的否定是 ません；です 的否定是 ではありません（口語常說 じゃ ありません）。",[
+["わたし:主詞/は:助詞/がくせい:補語/では ありません:動詞:動詞（否定）","我不是學生。","watashi wa gakusei dewa arimasen."],
+["わたし:主詞/は:助詞/にく:受詞/を:助詞/たべません:動詞:動詞（否定）","我不吃肉。","watashi wa niku o tabemasen."]]],
+["5. 疑問句：句尾加「か」","疑問詞 動詞 助詞","不用改變語序，句尾加上 か 就變成問句。疑問詞（なん 什麼、どこ 哪裡、だれ 誰）放在原本詞的位置。",[
+["コーヒー:受詞/を:助詞/のみます:動詞/か:助詞:助詞（疑問）","你喝咖啡嗎？","koohii o nomimasu ka?"],
+["おなまえ:主詞/は:助詞/なん:疑問詞/ですか:動詞","你叫什麼名字？","onamae wa nan desu ka?"],
+["トイレ:主詞/は:助詞/どこ:疑問詞/ですか:動詞","廁所在哪裡？","toire wa doko desu ka?"]]],
+["6. 地點、時間與過去式","時間 地點 助詞 動詞","へ 表方向、で 表動作發生的地點、に 表時間或目的地。動詞 ます 的過去式是 ました。",[
+["がっこう:地點/へ:助詞/いきます:動詞","去學校。","gakkou e ikimasu."],
+["うち:地點/で:助詞/ごはん:受詞/を:助詞/たべます:動詞","在家吃飯。","uchi de gohan o tabemasu."],
+["きのう:時間/りんご:受詞/を:助詞/たべました:動詞:動詞（過去）","昨天吃了蘋果。","kinou ringo o tabemashita."]]]
+];
+
+var DE=[
+["1. 動詞第二位：主詞 + 動詞 + 受詞","主詞 動詞 受詞","德文最重要的規則：陳述句中，動詞永遠在第二個位置。把時間詞放到句首時，主詞就要退到動詞後面。",[
+["Ich:主詞/esse:動詞/einen Apfel:受詞","我吃一顆蘋果。"],
+["Du:主詞/liest:動詞/ein Buch:受詞","你讀一本書。"],
+["Wir:主詞/trinken:動詞/Wasser:受詞","我們喝水。"],
+["Heute:時間/esse:動詞/ich:主詞/einen Apfel:受詞","今天我吃一顆蘋果。（時間詞在前，動詞仍在第二位）"]]],
+["2. 兩個最重要的動詞：sein（是）與 haben（有）","主詞 動詞 受詞","不規則動詞，要直接背。點下面的按鈕可以聽。",[
+["Ich:主詞/habe:動詞:動詞 haben/einen Hund:受詞","我有一隻狗。"],
+["Wir:主詞/haben:動詞:動詞 haben/Hunger:受詞","我們餓了（直譯：我們有飢餓）。"]],
+[["sein（是）",[["ich","bin"],["du","bist"],["er / sie / es","ist","er ist"],["wir","sind"],["ihr","seid"],["sie / Sie","sind","sie sind"]]],
+["haben（有）",[["ich","habe"],["du","hast"],["er / sie / es","hat","er hat"],["wir","haben"],["ihr","habt"],["sie / Sie","haben","sie haben"]]]]],
+["3.「是」的句型：主詞 + sein + 名詞／形容詞","主詞 動詞 補語","sein 後面接身分（名詞）或狀態（形容詞）。職業、國籍前通常不加冠詞。",[
+["Ich:主詞/bin:動詞:動詞 sein/Student:補語:名詞","我是學生。"],
+["Sie:主詞/ist:動詞:動詞 sein/müde:形容詞","她很累。"],
+["Das Wasser:主詞/ist:動詞:動詞 sein/kalt:形容詞","水是冰的。"]]],
+["4. 否定句：nicht 與 kein","主詞 動詞 否定","名詞前面用 kein-（不定冠詞的否定）；動詞、形容詞或整句的否定用 nicht。",[
+["Das:主詞/ist:動詞/nicht:否定/gut:形容詞","這不好。"],
+["Ich:主詞/habe:動詞/keine:否定:否定（kein）/Zeit:受詞","我沒有時間。"],
+["Ich:主詞/esse:動詞/kein:否定:否定（kein）/Fleisch:受詞","我不吃肉。"]]],
+["5. 疑問句：動詞提前","疑問詞 動詞 主詞","是非問句：動詞放第一位。有疑問詞（wo 哪裡、wie 如何、was 什麼、wann 何時）時：疑問詞第一，動詞仍在第二位。",[
+["Hast:動詞/du:主詞/Hunger:受詞","你餓嗎？"],
+["Isst:動詞/du:主詞/Fleisch:受詞","你吃肉嗎？"],
+["Wo:疑問詞/wohnst:動詞/du:主詞","你住在哪裡？"],
+["Wie:疑問詞/heißt:動詞/du:主詞","你叫什麼名字？"]]],
+["6. 助動詞 + 句尾動詞原形","主詞 助動詞 受詞 動詞","有 möchten（想要）、können（能、會）、müssen（必須）時，變化的助動詞在第二位，原形動詞被推到句尾。",[
+["Ich:主詞/möchte:助動詞/einen Kaffee:受詞/trinken:動詞:動詞（原形）","我想喝一杯咖啡。"],
+["Ich:主詞/kann:助動詞/Deutsch:受詞/sprechen:動詞:動詞（原形）","我會說德語。"]]],
+["7. 名詞的性別與冠詞","冠詞 名詞","每個德文名詞都有性別：陽性 der、陰性 die、中性 das，複數一律用 die。學名詞時，要連冠詞一起背。",[
+["der:冠詞:冠詞（陽性）/Hund:名詞","狗（陽性）"],
+["die:冠詞:冠詞（陰性）/Katze:名詞","貓（陰性）"],
+["das:冠詞:冠詞（中性）/Kind:名詞","小孩（中性）"],
+["die:冠詞:冠詞（複數）/Kinder:名詞","小孩們（複數）"]]]
+];
+
+var ES=[
+["1. 基本語序：主詞 + 動詞 + 受詞","主詞 動詞 受詞","西班牙文的基本語序和中文一樣是 SVO。因為動詞的變位已經表明人稱，主詞常常省略。",[
+["Yo:主詞/como:動詞/una manzana:受詞","我吃一顆蘋果。"],
+["Ella:主詞/lee:動詞/un libro:受詞","她讀一本書。"],
+["Nosotros:主詞/hablamos:動詞/español:受詞","我們說西班牙語。"],
+["Como:動詞/una manzana:受詞","（我）吃一顆蘋果。（主詞省略）"]]],
+["2. ser 與 estar（兩個「是」）","主詞 動詞 補語","ser 用來說身分、特質、國籍；estar 用來說暫時的狀態與位置。兩個都是不規則動詞，要直接背。",[
+["Soy:動詞:動詞 ser/estudiante:補語:名詞","我是學生。"],
+["Ella:主詞/es:動詞:動詞 ser/alta:形容詞","她很高。"],
+["Estoy:動詞:動詞 estar/cansado:形容詞","我累了。"],
+["El baño:主詞/está:動詞:動詞 estar/aquí:地點","廁所在這裡。"]],
+[["ser（是）",[["yo","soy"],["tú","eres"],["él / ella","es","ella es"],["nosotros","somos"],["vosotros","sois"],["ellos / ellas","son","ellos son"]]],
+["estar（在、處於）",[["yo","estoy"],["tú","estás"],["él / ella","está","ella está"],["nosotros","estamos"],["vosotros","estáis"],["ellos / ellas","están","ellos están"]]]]],
+["3. 否定句：no + 動詞","否定 動詞 受詞","在動詞前面加 no 就是否定，不需要像英文那樣加助動詞。",[
+["No:否定/hablo:動詞/inglés:受詞","我不說英語。"],
+["No:否定/tengo:動詞/hambre:受詞","我不餓（直譯：我沒有飢餓）。"],
+["Ella:主詞/no:否定/come:動詞/carne:受詞","她不吃肉。"]]],
+["4. 疑問句：¿ ... ?","疑問詞 動詞 主詞","問句前後加 ¿ ?，語調上揚；語序通常不變。疑問詞（qué 什麼、dónde 哪裡、cómo 如何、cuándo 何時）放在句首，且都有重音符號。",[
+["Hablas:動詞/español:受詞","你說西班牙語嗎？（主詞 tú 省略）"],
+["Dónde:疑問詞/está:動詞/el baño:主詞","廁所在哪裡？"],
+["Cómo:疑問詞/te:代名詞/llamas:動詞","你叫什麼名字？"],
+["Qué:疑問詞/quieres:動詞","你想要什麼？"]]],
+["5. 名詞的性別與冠詞","冠詞 名詞","每個名詞有陰陽性：多數 -o 結尾是陽性（el）、-a 結尾是陰性（la）；複數加 -s，冠詞變成 los、las。不定冠詞是 un、una。",[
+["el:冠詞:冠詞（陽性）/libro:名詞","書（陽性）"],
+["la:冠詞:冠詞（陰性）/casa:名詞","房子（陰性）"],
+["los:冠詞:冠詞（複數）/libros:名詞","書（複數）"],
+["las:冠詞:冠詞（複數）/casas:名詞","房子（複數）"]]],
+["6. 形容詞的位置：名詞 + 形容詞","冠詞 名詞 形容詞","形容詞通常放在名詞後面，並且與名詞的陰陽性、單複數一致：blanco、blanca、blancos、blancas。",[
+["Una:冠詞/casa:名詞/blanca:形容詞","一間白色的房子。"],
+["Un:冠詞/gato:名詞/negro:形容詞","一隻黑貓。"],
+["Unas:冠詞/casas:名詞/blancas:形容詞","幾間白色的房子。"]]],
+["7.「喜歡」：gustar 的句型","代名詞 動詞 主詞","gustar 的意思是「討人喜歡」：喜歡的東西才是主詞，動詞要配合它變成單數或複數；「人」用 me、te、le 等間接受詞表示。",[
+["Me:代名詞:間接受詞/gusta:動詞/el chocolate:主詞","我喜歡巧克力。（直譯：巧克力使我喜歡）"],
+["Me:代名詞:間接受詞/gustan:動詞/las manzanas:主詞","我喜歡蘋果。（複數用 gustan）"],
+["Te:代名詞:間接受詞/gusta:動詞/el café:主詞","你喜歡咖啡嗎？"]]]
+];
+render("fr-FR","fr-pat",FR," ");
+render("ja-JP","jp-pat",JP,"");
+render("de-DE","de-pat",DE," ");
+render("es-ES","es-pat",ES," ");
+})();
+(function(){
 var V={
- "home":["v-home","","語言小教室","法文・日文・德文小教室"],
+ "home":["v-home","","語言小教室","法文・日文・德文・西班牙文小教室"],
  "fr-alphabet":["fr-v-alphabet","fr","Alphabet français","法文字母與發音"],
  "fr-kids":["fr-v-kids","fr","Le français pour les petits","幼幼法文"],
  "fr-kids2":["fr-v-kids2","fr","Encore plus de français","幼幼法文2"],
@@ -871,9 +1337,16 @@ var V={
  "jp-kids2":["jp-v-kids2","jp","もっと にほんご","幼幼日文2"],
  "de-alphabet":["de-v-alphabet","de","Das deutsche Alphabet","德文字母與發音"],
  "de-kids":["de-v-kids","de","Deutsch für die Kleinen","幼幼德文"],
- "de-kids2":["de-v-kids2","de","Noch mehr Deutsch","幼幼德文2"]
+ "de-kids2":["de-v-kids2","de","Noch mehr Deutsch","幼幼德文2"],
+ "fr-pat":["fr-v-pat","fr","Les phrases de base","法文基本句型"],
+ "jp-pat":["jp-v-pat","jp","きほんの ぶん","日文基本句型"],
+ "de-pat":["de-v-pat","de","Grundlegende Sätze","德文基本句型"],
+ "es-alphabet":["es-v-alphabet","es","El alfabeto español","西班牙文字母與發音"],
+ "es-kids":["es-v-kids","es","El español para los pequeños","幼幼西文"],
+ "es-kids2":["es-v-kids2","es","Más español","幼幼西文2"],
+ "es-pat":["es-v-pat","es","Frases básicas","西班牙文基本句型"]
 };
-var TABS={fr:[["fr-alphabet","字母與發音"],["fr-kids","幼幼法文"],["fr-kids2","幼幼法文2"]],jp:[["jp-travel","旅遊日文"],["jp-kids","幼幼日文"],["jp-kids2","幼幼日文2"]],de:[["de-alphabet","字母與發音"],["de-kids","幼幼德文"],["de-kids2","幼幼德文2"]]};
+var TABS={fr:[["fr-alphabet","字母與發音"],["fr-kids","幼幼法文"],["fr-kids2","幼幼法文2"],["fr-pat","基本句型"]],jp:[["jp-travel","旅遊日文"],["jp-kids","幼幼日文"],["jp-kids2","幼幼日文2"],["jp-pat","基本句型"]],de:[["de-alphabet","字母與發音"],["de-kids","幼幼德文"],["de-kids2","幼幼德文2"],["de-pat","基本句型"]],es:[["es-alphabet","字母與發音"],["es-kids","幼幼西文"],["es-kids2","幼幼西文2"],["es-pat","基本句型"]]};
 function route(){
   var k=location.hash.slice(1);if(!V[k])k="home";
   var d=V[k],main=document.querySelector("main");
@@ -888,6 +1361,7 @@ function route(){
   if(k==="fr-kids"&&m.fr)m.fr.kids();
   if(k==="jp-kids"&&m.jp)m.jp.kids();
   if(k==="de-kids"&&m.de)m.de.kids();
+  if(k==="es-kids"&&m.es)m.es.kids();
   window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",route);route();
